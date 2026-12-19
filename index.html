@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diamond Team | Ozonteck — Tecnologia Ozonizada</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            blue: '#0077b6',
+                            cyan: '#00b4d8',
+                            turquoise: '#00d4c2',
+                            deep: '#023e8a',
+                            lightbg: '#f6fbff',
+                            darkbg: '#061423',
+                            darkcard: '#0c2238',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Fonte Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Gradientes e animações personalizadas */
+        .ozon-gradient {
+            background: linear-gradient(135deg, #023e8a 0%, #0077b6 45%, #00b4d8 78%, #00d4c2 100%);
+        }
+        .ozon-text-gradient {
+            background: linear-gradient(135deg, #0077b6 0%, #00b4d8 50%, #00d4c2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .video-cover-bg {
+            background:
+                radial-gradient(circle at 20% 25%, rgba(0, 212, 194, 0.35), transparent 45%),
+                radial-gradient(circle at 80% 75%, rgba(0, 180, 216, 0.35), transparent 45%),
+                linear-gradient(135deg, #023e8a 0%, #061423 60%, #003a5c 100%);
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.92); opacity: 0.75; }
+            70% { transform: scale(1.22); opacity: 0; }
+            100% { transform: scale(1.22); opacity: 0; }
+        }
+        .play-ring::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            border: 3px solid #00d4c2;
+            animation: pulse-ring 2s infinite;
+        }
+    </style>
+</head>
+<body class="bg-brand-lightbg text-slate-900 dark:bg-brand-darkbg dark:text-slate-100 font-sans antialiased transition-colors duration-300">
+
+    <!-- ======================== CABEÇALHO FIXO ======================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-white/85 dark:bg-brand-darkbg/85 backdrop-blur-md border-b border-brand-blue/15 dark:border-brand-turquoise/20 transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- Logotipo -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl ozon-gradient flex items-center justify-center text-white shadow-lg shadow-brand-cyan/25 group-hover:scale-105 transition-transform">
+                        <i data-lucide="gem" class="w-5 h-5"></i>
+                    </div>
+                    <div class="leading-tight">
+                        <span class="block text-base sm:text-lg font-extrabold tracking-tight text-brand-deep dark:text-white">Diamond Team</span>
+                        <span class="block text-[11px] font-bold uppercase tracking-[0.2em] text-brand-cyan">Ozonteck</span>
+                    </div>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-700 dark:text-slate-200">
+                    <a href="#home" class="hover:text-brand-blue dark:hover:text-brand-turquoise transition-colors">Home</a>
+                    <a href="#video" class="hover:text-brand-blue dark:hover:text-brand-turquoise transition-colors">Vídeo</a>
+                    <a href="#quem-somos" class="hover:text-brand-blue dark:hover:text-brand-turquoise transition-colors">Quem Somos</a>
+                    <a href="#produtos" class="hover:text-brand-blue dark:hover:text-brand-turquoise transition-colors">Produtos</a>
+                    <a href="#resultados" class="hover:text-brand-blue dark:hover:text-brand-turquoise transition-colors">Resultados</a>
+                    <a href="#pre-cadastro" class="hover:text-brand-blue dark:hover:text-brand-turquoise transition-colors">Pré-Cadastro</a>
+                </nav>
+
+                <!-- Ações -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Alternador de Tema -->
+                    <button id="theme-toggle" type="button" aria-label="Alternar Tema Claro/Escuro"
+                        class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white dark:bg-brand-darkcard border border-brand-blue/20 dark:border-brand-turquoise/25 text-brand-deep dark:text-brand-turquoise text-xs font-bold hover:bg-brand-blue/5 dark:hover:bg-slate-800 transition-colors">
+                        <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+                        <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+                        <span class="hidden sm:inline" id="theme-label">Escuro</span>
+                    </button>
+
+                    <!-- CTA Header -->
+                    <a href="#pre-cadastro" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold ozon-gradient text-white shadow-md shadow-brand-cyan/25 hover:opacity-95 transition-opacity">
+                        <i data-lucide="user-plus" class="w-4 h-4"></i>
+                        Pré-Cadastro
+                    </a>
+
+                    <!-- Botão Mobile -->
+                    <button id="mobile-menu-btn" type="button" aria-label="Abrir menu"
+                        class="lg:hidden p-2.5 rounded-xl bg-white dark:bg-brand-darkcard border border-brand-blue/20 dark:border-brand-turquoise/25 text-brand-deep dark:text-white">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile -->
+        <div id="mobile-menu" class="hidden lg:hidden border-t border-brand-blue/15 dark:border-brand-turquoise/20 bg-white dark:bg-brand-darkbg px-4 py-4 space-y-2">
+            <a href="#home" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-semibold hover:bg-brand-blue/5 dark:hover:bg-brand-darkcard">Home</a>
+            <a href="#video" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-semibold hover:bg-brand-blue/5 dark:hover:bg-brand-darkcard">Vídeo</a>
+            <a href="#quem-somos" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-semibold hover:bg-brand-blue/5 dark:hover:bg-brand-darkcard">Quem Somos</a>
+            <a href="#produtos" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-semibold hover:bg-brand-blue/5 dark:hover:bg-brand-darkcard">Produtos</a>
+            <a href="#resultados" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-semibold hover:bg-brand-blue/5 dark:hover:bg-brand-darkcard">Resultados</a>
+            <a href="#pre-cadastro" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-bold text-brand-blue dark:text-brand-turquoise hover:bg-brand-blue/5 dark:hover:bg-brand-darkcard">Pré-Cadastro</a>
+        </div>
+    </header>
+
+    <main class="pt-16 md:pt-20">
+
+        <!-- ======================== HERO SECTION ======================== -->
+        <section id="home" class="relative overflow-hidden py-16 sm:py-24 lg:py-28">
+            <div class="absolute inset-0 -z-10 pointer-events-none">
+                <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-brand-turquoise/20 blur-3xl"></div>
+                <div class="absolute bottom-0 -left-24 w-96 h-96 rounded-full bg-brand-cyan/20 blur-3xl"></div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-blue/10 dark:bg-brand-turquoise/15 border border-brand-blue/20 dark:border-brand-turquoise/30 text-brand-deep dark:text-brand-turquoise text-xs sm:text-sm font-bold mb-6">
+                        <span class="w-2 h-2 rounded-full bg-brand-turquoise animate-pulse"></span>
+                        Grupo Ozonteck Internacional • Equipe Diamond Team
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-brand-deep dark:text-white leading-[1.1]">
+                        Tecnologia <span class="ozon-text-gradient">ozonizada</span> e um negócio feito para escalar
+                    </h1>
+
+                    <p class="mt-6 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+                        Junte-se a uma rede com <strong>mais de 300 mil afiliados</strong>, logística ágil em todo o Brasil e produtos inovadores de saúde, bem-estar, beleza e perfumaria.
+                    </p>
+
+                    <div class="mt-8 flex flex-col sm:flex-row gap-3 sm:gap-4">
+                        <a href="#pre-cadastro" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl text-base font-extrabold ozon-gradient text-white shadow-xl shadow-brand-cyan/25 hover:opacity-95 transition-all">
+                            <i data-lucide="rocket" class="w-5 h-5"></i>
+                            Quero Fazer Parte
+                        </a>
+                        <a href="#video" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl text-base font-bold bg-white dark:bg-brand-darkcard border border-brand-blue/20 dark:border-brand-turquoise/25 text-brand-deep dark:text-white hover:bg-brand-blue/5 dark:hover:bg-slate-800 transition-all">
+                            <i data-lucide="play-circle" class="w-5 h-5 text-brand-cyan"></i>
+                            Ver Apresentação
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================== SEÇÃO DE VÍDEO EM DESTAQUE ======================== -->
+        <section id="video" class="py-14 sm:py-20 bg-white dark:bg-brand-darkcard/50 border-y border-brand-blue/10 dark:border-brand-turquoise/15">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-cyan">Apresentação Oficial</span>
+                    <h2 class="mt-2 text-2xl sm:text-4xl font-extrabold text-brand-deep dark:text-white">Conheça a Diamond Team | Ozonteck</h2>
+                    <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+                        Clique no botão de play abaixo para assistir à apresentação diretamente na página.
+                    </p>
+                </div>
+
+                <!-- Card do Player 16:9 -->
+                <div class="rounded-3xl p-3 sm:p-5 bg-brand-lightbg dark:bg-brand-darkbg border border-brand-blue/15 dark:border-brand-turquoise/25 shadow-2xl shadow-brand-deep/10 dark:shadow-black/40">
+                    <div id="video-player-container" class="relative w-full aspect-video rounded-2xl overflow-hidden video-cover-bg flex items-center justify-center">
+                        <!-- Capa Interativa -->
+                        <div id="video-cover" class="absolute inset-0 flex flex-col items-center justify-center text-center p-6">
+                            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-brand-turquoise text-xs font-bold uppercase tracking-wider mb-5">
+                                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                                Vídeo de Apresentação
+                            </div>
+
+                            <!-- Botão de Play -->
+                            <button id="play-video-btn" type="button" aria-label="Reproduzir vídeo"
+                                class="relative play-ring w-20 h-20 sm:w-24 sm:h-24 rounded-full ozon-gradient text-white flex items-center justify-center shadow-2xl shadow-brand-turquoise/40 hover:scale-110 transition-transform cursor-pointer">
+                                <i data-lucide="play" class="w-9 h-9 sm:w-10 sm:h-10 fill-white ml-1"></i>
+                            </button>
+
+                            <h3 class="mt-6 text-lg sm:text-2xl font-extrabold text-white tracking-tight">Diamond Team | Ozonteck</h3>
+                            <p class="mt-1 text-xs sm:text-sm text-cyan-100/85 max-w-md">
+                                Tecnologia ozonizada, plano de crescimento e estrutura nacional para você empreender.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Rodapé do Player -->
+                    <div class="mt-4 flex flex-col sm:flex-row items-center justify-between gap-3 px-2">
+                        <div class="flex items-center gap-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                            <i data-lucide="tv" class="w-4 h-4 text-brand-cyan"></i>
+                            <span>Player em alta definição • 16:9 responsivo</span>
+                        </div>
+                        <a href="https://youtu.be/9F2I8NFYBI4?si=4Jc2Og-Gqj8_6AoB" target="_blank" rel="noopener noreferrer"
+                            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold bg-white dark:bg-brand-darkcard border border-brand-blue/20 dark:border-brand-turquoise/30 text-brand-deep dark:text-brand-turquoise hover:bg-brand-blue/5 dark:hover:bg-slate-800 transition-colors">
+                            <i data-lucide="external-link" class="w-4 h-4"></i>
+                            Assistir no YouTube
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================== QUEM SOMOS ======================== -->
+        <section id="quem-somos" class="py-16 sm:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-6">
+                        <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-cyan">Quem Somos</span>
+                        <h2 class="mt-2 text-2xl sm:text-4xl font-extrabold text-brand-deep dark:text-white">
+                            Liderança, suporte de campo e crescimento organizado
+                        </h2>
+                        <p class="mt-4 text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
+                            A <strong>Diamond Team</strong> atua junto ao <strong>Grupo Ozonteck Internacional</strong> oferecendo acompanhamento próximo, treinamentos práticos e suporte de campo para novos afiliados e revendedores em todo o Brasil.
+                        </p>
+                        <p class="mt-3 text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                            Para garantir segurança e agilidade na entrada de novos parceiros, todos os pré-cadastros realizados aqui são analisados e liberados através do nosso sistema administrativo separado (<strong>adm.html</strong>).
+                        </p>
+                    </div>
+
+                    <div class="lg:col-span-6 grid sm:grid-cols-2 gap-4">
+                        <div class="p-6 rounded-2xl bg-white dark:bg-brand-darkcard border border-brand-blue/15 dark:border-brand-turquoise/20 shadow-lg shadow-brand-deep/5">
+                            <div class="w-12 h-12 rounded-xl bg-brand-blue/10 dark:bg-brand-cyan/15 text-brand-blue dark:text-brand-turquoise flex items-center justify-center mb-4">
+                                <i data-lucide="headset" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="font-bold text-brand-deep dark:text-white">Suporte de Campo</h3>
+                            <p class="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-400">Orientação direta para apresentações, vendas e duplicação de equipe.</p>
+                        </div>
+
+                        <div class="p-6 rounded-2xl bg-white dark:bg-brand-darkcard border border-brand-blue/15 dark:border-brand-turquoise/20 shadow-lg shadow-brand-deep/5">
+                            <div class="w-12 h-12 rounded-xl bg-brand-turquoise/15 text-brand-blue dark:text-brand-turquoise flex items-center justify-center mb-4">
+                                <i data-lucide="shield-check" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="font-bold text-brand-deep dark:text-white">Liberação via ADM</h3>
+                            <p class="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-400">Fluxo dedicado com aprovação controlada em painel separado (<code>adm.html</code>).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================== PRODUTOS ======================== -->
+        <section id="produtos" class="py-16 sm:py-24 bg-white dark:bg-brand-darkcard/40 border-y border-brand-blue/10 dark:border-brand-turquoise/15">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-cyan">Portfólio Oficial</span>
+                    <h2 class="mt-2 text-2xl sm:text-4xl font-extrabold text-brand-deep dark:text-white">Linhas de Produtos</h2>
+                    <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+                        Produtos de alta aceitação e tecnologia ozonizada desenvolvidos para o cuidado diário.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- 1 -->
+                    <article class="group rounded-2xl overflow-hidden bg-brand-lightbg dark:bg-brand-darkcard border border-brand-blue/15 dark:border-brand-turquoise/20 hover:-translate-y-1 hover:shadow-xl transition-all duration-300">
+                        <div class="h-36 ozon-gradient flex items-center justify-center">
+                            <i data-lucide="heart-pulse" class="w-12 h-12 text-white group-hover:scale-110 transition-transform"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-extrabold text-brand-deep dark:text-white">Bem-Estar Ozonizada</h3>
+                            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">
+                                Óleos, géis e soluções com ozônio voltadas à saúde, conforto e cuidado corporal.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- 2 -->
+                    <article class="group rounded-2xl overflow-hidden bg-brand-lightbg dark:bg-brand-darkcard border border-brand-blue/15 dark:border-brand-turquoise/20 hover:-translate-y-1 hover:shadow-xl transition-all duration-300">
+                        <div class="h-36 bg-gradient-to-br from-brand-blue to-brand-cyan flex items-center justify-center">
+                            <i data-lucide="pill" class="w-12 h-12 text-white group-hover:scale-110 transition-transform"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-extrabold text-brand-deep dark:text-white">Suplementos Alimentares</h3>
+                            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">
+                                Vitaminas e compostos nutricionais formulados para energia, imunidade e rotina saudável.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- 3 -->
+                    <article class="group rounded-2xl overflow-hidden bg-brand-lightbg dark:bg-brand-darkcard border border-brand-blue/15 dark:border-brand-turquoise/20 hover:-translate-y-1 hover:shadow-xl transition-all duration-300">
+                        <div class="h-36 bg-gradient-to-br from-brand-cyan to-brand-turquoise flex items-center justify-center">
+                            <i data-lucide="sparkles" class="w-12 h-12 text-white group-hover:scale-110 transition-transform"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-extrabold text-brand-deep dark:text-white">Capilar Ozonizada</h3>
+                            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">
+                                Linha de tratamento com ozônio para limpeza, força, brilho e hidratação dos fios.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- 4 -->
+                    <article class="group rounded-2xl overflow-hidden bg-brand-lightbg dark:bg-brand-darkcard border border-brand-blue/15 dark:border-brand-turquoise/20 hover:-translate-y-1 hover:shadow-xl transition-all duration-300">
+                        <div class="h-36 bg-gradient-to-br from-brand-deep to-brand-blue flex items-center justify-center">
+                            <i data-lucide="flame" class="w-12 h-12 text-brand-turquoise group-hover:scale-110 transition-transform"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-extrabold text-brand-deep dark:text-white">Perfumaria Premium</h3>
+                            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">
+                                Fragrâncias marcantes de excelente fixação para consumo e revenda recorrente.
+                            </p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================== RESULTADOS E RECONHECIMENTO ======================== -->
+        <section id="resultados" class="py-16 sm:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-cyan">Conquistas Ozonteck</span>
+                    <h2 class="mt-2 text-2xl sm:text-4xl font-extrabold text-brand-deep dark:text-white">Resultados e Reconhecimento</h2>
+                    <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+                        Marcos institucionais que reforçam a força da rede em todo o país.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="p-6 rounded-2xl bg-white dark:bg-brand-darkcard border border-brand-blue/15 dark:border-brand-turquoise/20 text-center shadow-lg shadow-brand-deep/5">
+                        <div class="w-14 h-14 mx-auto rounded-2xl bg-brand-blue/10 dark:bg-brand-cyan/15 text-brand-blue dark:text-brand-turquoise flex items-center justify-center mb-4">
+                            <i data-lucide="car" class="w-7 h-7"></i>
+                        </div>
+                        <p class="text-2xl font-black text-brand-deep dark:text-white">+8 Carros</p>
+                        <p class="mt-1 text-xs font-bold uppercase tracking-wider text-brand-cyan">Entregues</p>
+                        <p class="mt-2 text-xs text-slate-600 dark:text-slate-400">Mais de 8 carros entregues em menos de 2 anos.</p>
+                    </div>
+
+                    <div class="p-6 rounded-2xl ozon-gradient text-white text-center shadow-xl shadow-brand-cyan/20">
+                        <div class="w-14 h-14 mx-auto rounded-2xl bg-white/20 text-white flex items-center justify-center mb-4">
+                            <i data-lucide="crown" class="w-7 h-7"></i>
+                        </div>
+                        <p class="text-2xl font-black">Dream Red</p>
+                        <p class="mt-1 text-xs font-bold uppercase tracking-wider text-cyan-100">Neide Morini</p>
+                        <p class="mt-2 text-xs text-white/90">Primeira líder a alcançar a graduação máxima Dream Red.</p>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-white dark:bg-brand-darkcard border border-brand-blue/15 dark:border-brand-turquoise/20 text-center shadow-lg shadow-brand-deep/5">
+                        <div class="w-14 h-14 mx-auto rounded-2xl bg-brand-turquoise/15 text-brand-blue dark:text-brand-turquoise flex items-center justify-center mb-4">
+                            <i data-lucide="store" class="w-7 h-7"></i>
+                        </div>
+                        <p class="text-2xl font-black text-brand-deep dark:text-white">+300 CDs</p>
+                        <p class="mt-1 text-xs font-bold uppercase tracking-wider text-brand-cyan">No Brasil</p>
+                        <p class="mt-2 text-xs text-slate-600 dark:text-slate-400">Centros de Distribuição ativos garantindo logística ágil.</p>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-white dark:bg-brand-darkcard border border-brand-blue/15 dark:border-brand-turquoise/20 text-center shadow-lg shadow-brand-deep/5">
+                        <div class="w-14 h-14 mx-auto rounded-2xl bg-brand-blue/10 dark:bg-brand-cyan/15 text-brand-blue dark:text-brand-turquoise flex items-center justify-center mb-4">
+                            <i data-lucide="plane" class="w-7 h-7"></i>
+                        </div>
+                        <p class="text-2xl font-black text-brand-deep dark:text-white">Viagens</p>
+                        <p class="mt-1 text-xs font-bold uppercase tracking-wider text-brand-cyan">Internacional & Cruzeiro</p>
+                        <p class="mt-2 text-xs text-slate-600 dark:text-slate-400">Premiações exclusivas para os graduados da rede.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================== PRÉ-CADASTRO ======================== -->
+        <section id="pre-cadastro" class="py-16 sm:py-24 bg-white dark:bg-brand-darkcard/40 border-t border-brand-blue/10 dark:border-brand-turquoise/15">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="rounded-3xl p-6 sm:p-10 bg-brand-lightbg dark:bg-brand-darkcard border border-brand-blue/15 dark:border-brand-turquoise/25 shadow-xl shadow-brand-deep/10 dark:shadow-black/40">
+                    <div class="text-center mb-8">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-brand-blue/10 dark:bg-brand-turquoise/15 text-brand-deep dark:text-brand-turquoise">
+                            <i data-lucide="gem" class="w-3.5 h-3.5"></i>
+                            Pré-Cadastro Oficial
+                        </span>
+                        <h2 class="mt-3 text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-white">Faça parte da Diamond Team</h2>
+                        <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">
+                            Preencha os dados abaixo. Seu registro será salvo com status <strong>Pendente</strong> para liberação no painel ADM.
+                        </p>
+                    </div>
+
+                    <form id="lead-form" class="space-y-5">
+                        <div>
+                            <label for="nome" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">Nome completo *</label>
+                            <input id="nome" name="nome" type="text" required placeholder="Seu nome completo"
+                                class="w-full px-4 py-3.5 rounded-xl bg-white dark:bg-brand-darkbg border border-brand-blue/20 dark:border-brand-turquoise/25 text-sm focus:ring-2 focus:ring-brand-cyan outline-none">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="whatsapp" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">WhatsApp *</label>
+                                <input id="whatsapp" name="whatsapp" type="tel" required placeholder="(85) 99999-9999"
+                                    class="w-full px-4 py-3.5 rounded-xl bg-white dark:bg-brand-darkbg border border-brand-blue/20 dark:border-brand-turquoise/25 text-sm focus:ring-2 focus:ring-brand-cyan outline-none">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">E-mail *</label>
+                                <input id="email" name="email" type="email" required placeholder="voce@exemplo.com"
+                                    class="w-full px-4 py-3.5 rounded-xl bg-white dark:bg-brand-darkbg border border-brand-blue/20 dark:border-brand-turquoise/25 text-sm focus:ring-2 focus:ring-brand-cyan outline-none">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="cidadeEstado" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">Cidade/Estado *</label>
+                                <input id="cidadeEstado" name="cidadeEstado" type="text" required placeholder="Fortaleza / CE"
+                                    class="w-full px-4 py-3.5 rounded-xl bg-white dark:bg-brand-darkbg border border-brand-blue/20 dark:border-brand-turquoise/25 text-sm focus:ring-2 focus:ring-brand-cyan outline-none">
+                            </div>
+                            <div>
+                                <label for="indicador" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">Indicador/Líder (opcional)</label>
+                                <input id="indicador" name="indicador" type="text" placeholder="Quem indicou você?"
+                                    class="w-full px-4 py-3.5 rounded-xl bg-white dark:bg-brand-darkbg border border-brand-blue/20 dark:border-brand-turquoise/25 text-sm focus:ring-2 focus:ring-brand-cyan outline-none">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 rounded-xl ozon-gradient text-white font-extrabold text-base shadow-lg shadow-brand-cyan/25 hover:opacity-95 transition-opacity flex items-center justify-center gap-2 cursor-pointer">
+                            <i data-lucide="send" class="w-5 h-5"></i>
+                            Enviar Pré-Cadastro
+                        </button>
+                    </form>
+
+                    <!-- Confirmação -->
+                    <div id="confirm-box" class="hidden mt-6 p-6 rounded-2xl bg-brand-turquoise/10 border border-brand-turquoise/40 text-center">
+                        <div class="w-12 h-12 mx-auto rounded-full ozon-gradient text-white flex items-center justify-center mb-3">
+                            <i data-lucide="check-circle" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-brand-deep dark:text-white">Pré-cadastro enviado com sucesso!</h3>
+                        <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">
+                            Protocolo: <strong id="confirm-id" class="text-brand-blue dark:text-brand-turquoise"></strong> — Status: <strong>Pendente</strong>.
+                        </p>
+                        <div class="mt-5 flex flex-col sm:flex-row items-center justify-center gap-3">
+                            <a id="wa-after-form" href="#" target="_blank" rel="noopener noreferrer"
+                                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white text-sm font-extrabold shadow-lg shadow-[#25D366]/30 transition-colors">
+                                <i data-lucide="message-circle" class="w-5 h-5"></i>
+                                Enviar meus dados no WhatsApp
+                            </a>
+                            <button id="reset-form-btn" type="button" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-white dark:bg-brand-darkbg border border-brand-blue/20 dark:border-brand-turquoise/30 text-sm font-bold text-brand-deep dark:text-brand-turquoise hover:bg-brand-blue/5 transition-colors">
+                                Fazer novo pré-cadastro
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ======================== BOTÃO FLUTUANTE WHATSAPP ======================== -->
+    <a id="wa-float"
+        href="https://wa.me/5527999644340?text=Ol%C3%A1!%20Vim%20pela%20landing%20page%20da%20Diamond%20Team%20%7C%20Ozonteck%20e%20quero%20saber%20mais."
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Falar no WhatsApp"
+        class="fixed bottom-5 right-5 z-50 inline-flex items-center gap-2.5 px-5 py-3.5 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white text-sm font-extrabold shadow-xl shadow-[#25D366]/40 hover:-translate-y-0.5 transition-all">
+        <i data-lucide="message-circle" class="w-5 h-5"></i>
+        <span>Falar no WhatsApp</span>
+    </a>
+
+    <!-- ======================== RODAPÉ INSTITUCIONAL ======================== -->
+    <footer class="bg-brand-darkbg text-slate-300 border-t border-brand-turquoise/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <div class="flex items-center gap-3 text-white mb-4">
+                        <div class="w-9 h-9 rounded-lg ozon-gradient flex items-center justify-center text-white">
+                            <i data-lucide="gem" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <span class="block font-extrabold leading-none">Diamond Team</span>
+                            <span class="block text-[10px] font-bold uppercase tracking-[0.2em] text-brand-turquoise">Ozonteck</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Landing page oficial da equipe Diamond Team, mantendo a estrutura e informações institucionais do Grupo Ozonteck.
+                    </p>
+                </div>
+
+                <div>
+                    <h3 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Endereço & Registro</h3>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-brand-turquoise shrink-0 mt-0.5"></i>
+                            <span>Rod. Governador Mário Covas, S/N - KM 328 - Iguape, Guarapari - ES, 29227-494</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="file-text" class="w-4 h-4 text-brand-turquoise shrink-0"></i>
+                            <span>CNPJ: 38.540.165/0001-29</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Contato Oficial</h3>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="mail" class="w-4 h-4 text-brand-turquoise shrink-0"></i>
+                            <a href="mailto:suporte@grupoozonteck.com" class="hover:text-white transition-colors">suporte@grupoozonteck.com</a>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="phone" class="w-4 h-4 text-brand-turquoise shrink-0"></i>
+                            <a href="https://wa.me/5527999644340" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">(27) 9 9964-4340</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+                <p>&copy; 2026 Diamond Team | Ozonteck. Todos os direitos reservados.</p>
+                <span>Liberação de cadastros via sistema ADM separado (adm.html)</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ======================== JAVASCRIPT ======================== -->
+    <script>
+        (function () {
+            const STORAGE_KEY = 'diamond_team_cadastros';
+            const THEME_KEY = 'diamond_team_theme';
+
+            // Inicializa ícones
+            if (window.lucide) lucide.createIcons();
+
+            // Tema Claro/Escuro
+            const themeBtn = document.getElementById('theme-toggle');
+            const themeLabel = document.getElementById('theme-label');
+
+            function applyTheme(theme) {
+                if (theme === 'dark') {
+                    document.documentElement.classList.add('dark');
+                    if (themeLabel) themeLabel.textContent = 'Claro';
+                } else {
+                    document.documentElement.classList.remove('dark');
+                    if (themeLabel) themeLabel.textContent = 'Escuro';
+                }
+                localStorage.setItem(THEME_KEY, theme);
+            }
+
+            const savedTheme = localStorage.getItem(THEME_KEY) || 'light';
+            applyTheme(savedTheme);
+
+            themeBtn.addEventListener('click', () => {
+                const isDark = document.documentElement.classList.contains('dark');
+                applyTheme(isDark ? 'light' : 'dark');
+            });
+
+            // Menu Mobile
+            const mobileMenu = document.getElementById('mobile-menu');
+            document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+
+            // Carregamento dinâmico do vídeo no clique do usuário
+            const playBtn = document.getElementById('play-video-btn');
+            const videoContainer = document.getElementById('video-player-container');
+            const videoCover = document.getElementById('video-cover');
+
+            playBtn.addEventListener('click', () => {
+                const videoId = '9F2I8NFYBI4';
+                const iframe = document.createElement('iframe');
+                iframe.src = 'https://www.youtube.com/embed/' + videoId + '?autoplay=1&rel=0';
+                iframe.title = 'Apresentação Diamond Team | Ozonteck';
+                iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+                iframe.allowFullscreen = true;
+                iframe.className = 'w-full h-full border-0';
+
+                videoCover.classList.add('hidden');
+                videoContainer.appendChild(iframe);
+            });
+
+            // Formulário de Pré-Cadastro -> localStorage
+            const form = document.getElementById('lead-form');
+            const confirmBox = document.getElementById('confirm-box');
+            const confirmId = document.getElementById('confirm-id');
+            const waAfterForm = document.getElementById('wa-after-form');
+            const resetBtn = document.getElementById('reset-form-btn');
+            const WHATSAPP_NUMBER = '5527999644340';
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                let lista = [];
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    const parsed = raw ? JSON.parse(raw) : [];
+                    lista = Array.isArray(parsed) ? parsed : [];
+                } catch (err) {
+                    lista = [];
+                }
+
+                const novoCadastro = {
+                    id: 'DT-' + Date.now(),
+                    nome: document.getElementById('nome').value.trim(),
+                    whatsapp: document.getElementById('whatsapp').value.trim(),
+                    email: document.getElementById('email').value.trim(),
+                    cidadeEstado: document.getElementById('cidadeEstado').value.trim(),
+                    indicador: document.getElementById('indicador').value.trim() || 'Não informado',
+                    status: 'Pendente',
+                    criadoEm: new Date().toISOString()
+                };
+
+                lista.unshift(novoCadastro);
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(lista));
+
+                const mensagemWa = [
+                    'Olá! Acabei de fazer meu pré-cadastro na *Diamond Team | Ozonteck*:',
+                    `• *Protocolo:* ${novoCadastro.id}`,
+                    `• *Nome:* ${novoCadastro.nome}`,
+                    `• *WhatsApp:* ${novoCadastro.whatsapp}`,
+                    `• *E-mail:* ${novoCadastro.email}`,
+                    `• *Cidade/UF:* ${novoCadastro.cidadeEstado}`,
+                    `• *Indicador/Líder:* ${novoCadastro.indicador}`
+                ].join('\n');
+
+                if (waAfterForm) {
+                    waAfterForm.href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(mensagemWa);
+                }
+
+                confirmId.textContent = novoCadastro.id;
+                form.classList.add('hidden');
+                confirmBox.classList.remove('hidden');
+                if (window.lucide) lucide.createIcons();
+            });
+
+            resetBtn.addEventListener('click', () => {
+                form.reset();
+                confirmBox.classList.add('hidden');
+                form.classList.remove('hidden');
+            });
+        })();
+    </script>
+</body>
+</html>
