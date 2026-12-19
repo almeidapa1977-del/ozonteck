@@ -605,7 +605,7 @@
           <div id="modal-visual" class="w-16 h-20 rounded-2xl flex items-center justify-center shrink-0 border border-white/20 shadow-inner"></div>
           <div>
             <div class="flex items-center gap-2 mb-1.5">
-              <span id="modal-number" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-sky-100 dark:bg-slate-800 text-oz-dark dark:text-oz-teal"></span>
+              <span id="modal-number" class="hidden px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-sky-100 dark:bg-slate-800 text-oz-dark dark:text-oz-teal"></span>
               <span id="modal-category" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold oz-gradient text-white"></span>
             </div>
             <h3 id="modal-name" class="text-2xl font-black text-slate-900 dark:text-white leading-tight"></h3>
@@ -704,50 +704,51 @@
     const THEME_KEY = 'oz_theme_demo';
 
     // Catálogo completo de 38 perfumes (17ml / 0.57 US FL OZ) - Ozonteck 2026
+    // Agora cada imagem é carregada pelo NOME do perfume dentro de img/ (ex.: img/scandaloza.jpg)
     const PERFUMES_CATALOG = [
       // Feminino (19)
-      { num: 1, nome: 'Scandaloza', categoria: 'Feminino', exclusivo: false, arabe: false, tone: ['#be185d', '#f472b6'], inspiracao: 'Scandal — Jean Paul Gaultier', notas: 'Chipre floral envolvente, mel dourado e presença marcante.', img: 'img/imagem_03.jpg' },
-      { num: 2, nome: 'Fantástica Bry', categoria: 'Feminino', exclusivo: false, arabe: false, tone: ['#9333ea', '#e879f9'], inspiracao: 'Fantasy — Britney Spears', notas: 'Floral frutal gourmand, divertido e vibrante.', img: 'img/imagem_04.jpg' },
-      { num: 3, nome: 'Grécia', categoria: 'Feminino', exclusivo: false, arabe: false, tone: ['#b45309', '#f59e0b'], inspiracao: 'Olympéa — Paco Rabanne', notas: 'Oriental floral com toque salgado, baunilha e sofisticação.', img: 'img/imagem_05.jpg' },
-      { num: 4, nome: 'DG Red', categoria: 'Feminino', exclusivo: false, arabe: false, tone: ['#b91c1c', '#fb7185'], inspiracao: 'Dolce & Gabbana Pour Femme', notas: 'Floral elegante e cremoso com assinatura clássica.', img: 'img/imagem_06.jpg' },
-      { num: 5, nome: 'Angelical', categoria: 'Feminino', exclusivo: false, arabe: false, tone: ['#0284c7', '#7dd3fc'], inspiracao: 'Angel — Thierry Mugler', notas: 'Oriental baunilha intenso, marcante e inesquecível.', img: 'img/imagem_07.jpg' },
-      { num: 6, nome: 'La Bella', categoria: 'Feminino', exclusivo: false, arabe: false, tone: ['#db2777', '#fbcfe8'], inspiracao: 'La Vie Est Belle — Lancôme', notas: 'Floral adocicado luminoso com íris, pralinê e baunilha.', img: 'img/imagem_08.jpg' },
-      { num: 7, nome: 'Blue Sky', categoria: 'Feminino', exclusivo: false, arabe: false, tone: ['#0369a1', '#38bdf8'], inspiracao: 'Light Blue — Dolce & Gabbana', notas: 'Cítrico floral refrescante, leve e ideal para o dia.', img: 'img/imagem_09.jpg' },
-      { num: 8, nome: 'Famma', categoria: 'Feminino', exclusivo: false, arabe: false, tone: ['#d97706', '#fde047'], inspiracao: 'Fame — Paco Rabanne', notas: 'Floral frutado moderno com mango, jasmim e incenso.', img: 'img/imagem_10.jpg' },
-      { num: 9, nome: 'Cinderela', categoria: 'Feminino', exclusivo: false, arabe: false, tone: ['#1e1b4b', '#818cf8'], inspiracao: 'Good Girl — Carolina Herrera', notas: 'Oriental floral sofisticado, sedutor e contrastante.', img: 'img/imagem_11.jpg' },
-      { num: 10, nome: 'Alien', categoria: 'Feminino', exclusivo: false, arabe: false, tone: ['#581c87', '#c084fc'], inspiracao: 'Alien — Thierry Mugler', notas: 'Âmbar amadeirado radiante com jasmim solar.' },
-      { num: 11, nome: 'Lady Seduction', categoria: 'Feminino', exclusivo: false, arabe: false, tone: ['#a16207', '#facc15'], inspiracao: 'Lady Million — Paco Rabanne', notas: 'Floral amadeirado luminoso, elegante e envolvente.', img: 'img/imagem_13.jpg' },
-      { num: 12, nome: 'VIP Girl VIP', categoria: 'Feminino', exclusivo: false, arabe: false, tone: ['#e11d48', '#fda4af'], inspiracao: '212 VIP Rosé — Carolina Herrera', notas: 'Floral frutado festivo, jovem e refinado.', img: 'img/imagem_14.jpg' },
-      { num: 13, nome: 'Coco Madame', categoria: 'Feminino', exclusivo: false, arabe: false, tone: ['#9d174d', '#f9a8d4'], inspiracao: 'Coco Mademoiselle — Chanel', notas: 'Chipre floral clássico, sofisticado e atemporal.', img: 'img/imagem_15.jpg' },
-      { num: 14, nome: '3X3 For Woman', categoria: 'Feminino', exclusivo: false, arabe: false, tone: ['#64748b', '#cbd5e1'], inspiracao: '212 Woman — Carolina Herrera', notas: 'Floral almiscarado urbano, limpo e versátil.', img: 'img/imagem_16.jpg' },
-      { num: 15, nome: 'VG Sexy', categoria: 'Feminino', exclusivo: false, arabe: false, tone: ['#881337', '#fb7185'], inspiracao: '212 Sexy — Carolina Herrera', notas: 'Oriental floral especiado, noturno e envolvente.', img: 'img/imagem_17.jpg' },
-      { num: 16, nome: 'LaBoom', categoria: 'Feminino', exclusivo: false, arabe: false, tone: ['#9f1239', '#f43f5e'], inspiracao: 'La Bomba — Carolina Herrera', notas: 'Floral frutado ousado com projeção intensa.', img: 'img/imagem_18.jpg' },
-      { num: 17, nome: 'Aaliyah', categoria: 'Feminino', exclusivo: true, arabe: true, tone: ['#7f1d1d', '#f59e0b'], inspiracao: 'Amber Rouge — Orientica', notas: 'Âmbar especiado luxuoso com rastro quente e refinado.', img: 'img/imagem_19.jpg' },
-      { num: 18, nome: 'Sublime', categoria: 'Feminino', exclusivo: true, arabe: true, tone: ['#78350f', '#fbbf24'], inspiracao: 'Royal Amber — Orientica', notas: 'Âmbar adocicado sofisticado de alta fixação.', img: 'img/imagem_20.jpg' },
-      { num: 19, nome: 'Doçurinha', categoria: 'Feminino', exclusivo: true, arabe: false, tone: ['#ec4899', '#00d4c2'], inspiracao: 'Criação Exclusiva Ozonteck', notas: 'Frutado, adocicado, divertido, encantador, delicioso e inesquecível.', img: 'img/imagem_21.jpg' },
+      { num: 1, nome: 'Scandaloza', categoria: 'Feminino', exclusivo: false, arabe: false, tone: ['#be185d', '#f472b6'], inspiracao: 'Scandal — Jean Paul Gaultier', notas: 'Chipre floral envolvente, mel dourado e presença marcante.', img: 'img/scandaloza.jpg' },
+      { num: 2, nome: 'Fantástica Bry', categoria: 'Feminino', exclusivo: false, arabe: false, tone: ['#9333ea', '#e879f9'], inspiracao: 'Fantasy — Britney Spears', notas: 'Floral frutal gourmand, divertido e vibrante.', img: 'img/fantastica-bry.jpg' },
+      { num: 3, nome: 'Grécia', categoria: 'Feminino', exclusivo: false, arabe: false, tone: ['#b45309', '#f59e0b'], inspiracao: 'Olympéa — Paco Rabanne', notas: 'Oriental floral com toque salgado, baunilha e sofisticação.', img: 'img/grecia.jpg' },
+      { num: 4, nome: 'DG Red', categoria: 'Feminino', exclusivo: false, arabe: false, tone: ['#b91c1c', '#fb7185'], inspiracao: 'Dolce & Gabbana Pour Femme', notas: 'Floral elegante e cremoso com assinatura clássica.', img: 'img/dg-red.jpg' },
+      { num: 5, nome: 'Angelical', categoria: 'Feminino', exclusivo: false, arabe: false, tone: ['#0284c7', '#7dd3fc'], inspiracao: 'Angel — Thierry Mugler', notas: 'Oriental baunilha intenso, marcante e inesquecível.', img: 'img/angelical.jpg' },
+      { num: 6, nome: 'La Bella', categoria: 'Feminino', exclusivo: false, arabe: false, tone: ['#db2777', '#fbcfe8'], inspiracao: 'La Vie Est Belle — Lancôme', notas: 'Floral adocicado luminoso com íris, pralinê e baunilha.', img: 'img/la-bella.jpg' },
+      { num: 7, nome: 'Blue Sky', categoria: 'Feminino', exclusivo: false, arabe: false, tone: ['#0369a1', '#38bdf8'], inspiracao: 'Light Blue — Dolce & Gabbana', notas: 'Cítrico floral refrescante, leve e ideal para o dia.', img: 'img/blue-sky.jpg' },
+      { num: 8, nome: 'Famma', categoria: 'Feminino', exclusivo: false, arabe: false, tone: ['#d97706', '#fde047'], inspiracao: 'Fame — Paco Rabanne', notas: 'Floral frutado moderno com mango, jasmim e incenso.', img: 'img/famma.jpg' },
+      { num: 9, nome: 'Cinderela', categoria: 'Feminino', exclusivo: false, arabe: false, tone: ['#1e1b4b', '#818cf8'], inspiracao: 'Good Girl — Carolina Herrera', notas: 'Oriental floral sofisticado, sedutor e contrastante.', img: 'img/cinderela.jpg' },
+      { num: 10, nome: 'Alien', categoria: 'Feminino', exclusivo: false, arabe: false, tone: ['#581c87', '#c084fc'], inspiracao: 'Alien — Thierry Mugler', notas: 'Âmbar amadeirado radiante com jasmim solar.', img: 'img/alien.jpg' },
+      { num: 11, nome: 'Lady Seduction', categoria: 'Feminino', exclusivo: false, arabe: false, tone: ['#a16207', '#facc15'], inspiracao: 'Lady Million — Paco Rabanne', notas: 'Floral amadeirado luminoso, elegante e envolvente.', img: 'img/lady-seduction.jpg' },
+      { num: 12, nome: 'VIP Girl VIP', categoria: 'Feminino', exclusivo: false, arabe: false, tone: ['#e11d48', '#fda4af'], inspiracao: '212 VIP Rosé — Carolina Herrera', notas: 'Floral frutado festivo, jovem e refinado.', img: 'img/vip-girl-vip.jpg' },
+      { num: 13, nome: 'Coco Madame', categoria: 'Feminino', exclusivo: false, arabe: false, tone: ['#9d174d', '#f9a8d4'], inspiracao: 'Coco Mademoiselle — Chanel', notas: 'Chipre floral clássico, sofisticado e atemporal.', img: 'img/coco-madame.jpg' },
+      { num: 14, nome: '3X3 For Woman', categoria: 'Feminino', exclusivo: false, arabe: false, tone: ['#64748b', '#cbd5e1'], inspiracao: '212 Woman — Carolina Herrera', notas: 'Floral almiscarado urbano, limpo e versátil.', img: 'img/3x3-for-woman.jpg' },
+      { num: 15, nome: 'VG Sexy', categoria: 'Feminino', exclusivo: false, arabe: false, tone: ['#881337', '#fb7185'], inspiracao: '212 Sexy — Carolina Herrera', notas: 'Oriental floral especiado, noturno e envolvente.', img: 'img/vg-sexy.jpg' },
+      { num: 16, nome: 'LaBoom', categoria: 'Feminino', exclusivo: false, arabe: false, tone: ['#9f1239', '#f43f5e'], inspiracao: 'La Bomba — Carolina Herrera', notas: 'Floral frutado ousado com projeção intensa.', img: 'img/laboom.jpg' },
+      { num: 17, nome: 'Aaliyah', categoria: 'Feminino', exclusivo: true, arabe: true, tone: ['#7f1d1d', '#f59e0b'], inspiracao: 'Amber Rouge — Orientica', notas: 'Âmbar especiado luxuoso com rastro quente e refinado.', img: 'img/aaliyah.jpg' },
+      { num: 18, nome: 'Sublime', categoria: 'Feminino', exclusivo: true, arabe: true, tone: ['#78350f', '#fbbf24'], inspiracao: 'Royal Amber — Orientica', notas: 'Âmbar adocicado sofisticado de alta fixação.', img: 'img/sublime.jpg' },
+      { num: 19, nome: 'Doçurinha', categoria: 'Feminino', exclusivo: true, arabe: false, tone: ['#ec4899', '#00d4c2'], inspiracao: 'Criação Exclusiva Ozonteck', notas: 'Frutado, adocicado, divertido, encantador, delicioso e inesquecível.', img: 'img/docurinha.jpg' },
 
       // Masculino (18)
-      { num: 20, nome: '303 VIP Men', categoria: 'Masculino', exclusivo: false, arabe: false, tone: ['#0f172a', '#94a3b8'], inspiracao: '212 VIP Men — Carolina Herrera', notas: 'Amadeirado oriental moderno, noturno e carismático.', img: 'img/imagem_23.jpg' },
-      { num: 21, nome: '303 Men', categoria: 'Masculino', exclusivo: false, arabe: false, tone: ['#023e8a', '#38bdf8'], inspiracao: '212 NYC — Carolina Herrera', notas: 'Amadeirado floral almiscarado, fresco e elegante.', img: 'img/imagem_24.jpg' },
-      { num: 22, nome: 'Boss', categoria: 'Masculino', exclusivo: false, arabe: false, tone: ['#064e3b', '#ef4444'], inspiracao: 'Hugo Boss Man — Hugo Boss', notas: 'Aromático verde refrescante com presença limpa.', img: 'img/imagem_25.jpg' },
-      { num: 23, nome: 'Soul', categoria: 'Masculino', exclusivo: false, arabe: false, tone: ['#0f172a', '#00b4d8'], inspiracao: 'Sauvage — Dior', notas: 'Fougère aromático potente com bergamota e ambroxan.', img: 'img/imagem_26.jpg' },
-      { num: 24, nome: 'Speed Black', categoria: 'Masculino', exclusivo: false, arabe: false, tone: ['#111827', '#dc2626'], inspiracao: 'Ferrari Black', notas: 'Amadeirado aromático marcante e esportivo.', img: 'img/imagem_27.jpg' },
-      { num: 25, nome: 'Presidente', categoria: 'Masculino', exclusivo: false, arabe: false, tone: ['#78350f', '#eab308'], inspiracao: '1 Million — Paco Rabanne', notas: 'Amadeirado especiado dourado com canela e couro.', img: 'img/imagem_28.jpg' },
-      { num: 26, nome: 'Supremo Elixir', categoria: 'Masculino', exclusivo: false, arabe: false, tone: ['#451a03', '#f59e0b'], inspiracao: 'One Million Elixir — Paco Rabanne', notas: 'Âmbar amadeirado denso, envolvente e imponente.', img: 'img/imagem_29.jpg' },
-      { num: 27, nome: 'Easy Line', categoria: 'Masculino', exclusivo: false, arabe: false, tone: ['#0369a1', '#00d4c2'], inspiracao: 'Y — Yves Saint Laurent', notas: 'Aromático fougère versátil, moderno e fresco.', img: 'img/imagem_30.jpg' },
-      { num: 28, nome: 'Venum', categoria: 'Masculino', exclusivo: false, arabe: false, tone: ['#052e16', '#22c55e'], inspiracao: 'Phantom — Paco Rabanne', notas: 'Futurista aromático cremoso com lavanda e limão.', img: 'img/imagem_31.jpg' },
-      { num: 29, nome: 'Gouf Tradicional', categoria: 'Masculino', exclusivo: false, arabe: false, tone: ['#14532d', '#4ade80'], inspiracao: 'Polo — Ralph Lauren', notas: 'Amadeirado chipre clássico de personalidade firme.' },
-      { num: 30, nome: 'Gouf Blue', categoria: 'Masculino', exclusivo: false, arabe: false, tone: ['#1e3a8a', '#60a5fa'], inspiracao: 'Polo Blue — Ralph Lauren', notas: 'Aquático aromático refrescante e sofisticado.', img: 'img/imagem_33.jpg' },
-      { num: 31, nome: 'Capadócia', categoria: 'Masculino', exclusivo: false, arabe: false, tone: ['#334155', '#cbd5e1'], inspiracao: 'Azzaro Pour Homme — Azzaro', notas: 'Fougère aromático tradicional com especiarias.', img: 'img/imagem_34.jpg' },
-      { num: 32, nome: 'Fera', categoria: 'Masculino', exclusivo: false, arabe: false, tone: ['#3f2e21', '#d97706'], inspiracao: 'Animale For Men', notas: 'Oriental amadeirado intenso e sedutor.', img: 'img/imagem_35.jpg' },
-      { num: 33, nome: 'Maximum', categoria: 'Masculino', exclusivo: false, arabe: false, tone: ['#1f2937', '#6b7280'], inspiracao: 'Hugo Boss Bottled', notas: 'Amadeirado especiado equilibrado para trabalho e lazer.', img: 'img/imagem_36.jpg' },
-      { num: 34, nome: 'Soberano', categoria: 'Masculino', exclusivo: false, arabe: false, tone: ['#0c4a6e', '#22d3ee'], inspiracao: 'Invictus — Paco Rabanne', notas: 'Aquático amadeirado energético e vitorioso.', img: 'img/imagem_37.jpg' },
-      { num: 35, nome: 'Sentimento', categoria: 'Masculino', exclusivo: false, arabe: false, tone: ['#18181b', '#ef4444'], inspiracao: 'Silver Scent Intense — Jacques Bogart', notas: 'Oriental amadeirado encorpado de longa duração.', img: 'img/imagem_38.jpg' },
-      { num: 36, nome: 'Oud Röyalë', categoria: 'Masculino', exclusivo: true, arabe: true, tone: ['#27160c', '#eab308'], inspiracao: 'Asad — Lattafa', notas: 'Oriental especiado árabe com pimenta, baunilha e madeiras.' },
-      { num: 37, nome: 'Rhino Royale', categoria: 'Masculino', exclusivo: true, arabe: true, tone: ['#09090b', '#f59e0b'], inspiracao: 'Exclusivo Árabe', notas: 'Assinatura árabe imponente com presença marcante.' },
+      { num: 20, nome: '303 VIP Men', categoria: 'Masculino', exclusivo: false, arabe: false, tone: ['#0f172a', '#94a3b8'], inspiracao: '212 VIP Men — Carolina Herrera', notas: 'Amadeirado oriental moderno, noturno e carismático.', img: 'img/303-vip-men.jpg' },
+      { num: 21, nome: '303 Men', categoria: 'Masculino', exclusivo: false, arabe: false, tone: ['#023e8a', '#38bdf8'], inspiracao: '212 NYC — Carolina Herrera', notas: 'Amadeirado floral almiscarado, fresco e elegante.', img: 'img/303-men.jpg' },
+      { num: 22, nome: 'Boss', categoria: 'Masculino', exclusivo: false, arabe: false, tone: ['#064e3b', '#ef4444'], inspiracao: 'Hugo Boss Man — Hugo Boss', notas: 'Aromático verde refrescante com presença limpa.', img: 'img/boss.jpg' },
+      { num: 23, nome: 'Soul', categoria: 'Masculino', exclusivo: false, arabe: false, tone: ['#0f172a', '#00b4d8'], inspiracao: 'Sauvage — Dior', notas: 'Fougère aromático potente com bergamota e ambroxan.', img: 'img/soul.jpg' },
+      { num: 24, nome: 'Speed Black', categoria: 'Masculino', exclusivo: false, arabe: false, tone: ['#111827', '#dc2626'], inspiracao: 'Ferrari Black', notas: 'Amadeirado aromático marcante e esportivo.', img: 'img/speed-black.jpg' },
+      { num: 25, nome: 'Presidente', categoria: 'Masculino', exclusivo: false, arabe: false, tone: ['#78350f', '#eab308'], inspiracao: '1 Million — Paco Rabanne', notas: 'Amadeirado especiado dourado com canela e couro.', img: 'img/presidente.jpg' },
+      { num: 26, nome: 'Supremo Elixir', categoria: 'Masculino', exclusivo: false, arabe: false, tone: ['#451a03', '#f59e0b'], inspiracao: 'One Million Elixir — Paco Rabanne', notas: 'Âmbar amadeirado denso, envolvente e imponente.', img: 'img/supremo-elixir.jpg' },
+      { num: 27, nome: 'Easy Line', categoria: 'Masculino', exclusivo: false, arabe: false, tone: ['#0369a1', '#00d4c2'], inspiracao: 'Y — Yves Saint Laurent', notas: 'Aromático fougère versátil, moderno e fresco.', img: 'img/easy-line.jpg' },
+      { num: 28, nome: 'Venum', categoria: 'Masculino', exclusivo: false, arabe: false, tone: ['#052e16', '#22c55e'], inspiracao: 'Phantom — Paco Rabanne', notas: 'Futurista aromático cremoso com lavanda e limão.', img: 'img/venum.jpg' },
+      { num: 29, nome: 'Gouf Tradicional', categoria: 'Masculino', exclusivo: false, arabe: false, tone: ['#14532d', '#4ade80'], inspiracao: 'Polo — Ralph Lauren', notas: 'Amadeirado chipre clássico de personalidade firme.', img: 'img/gouf-tradicional.jpg' },
+      { num: 30, nome: 'Gouf Blue', categoria: 'Masculino', exclusivo: false, arabe: false, tone: ['#1e3a8a', '#60a5fa'], inspiracao: 'Polo Blue — Ralph Lauren', notas: 'Aquático aromático refrescante e sofisticado.', img: 'img/gouf-blue.jpg' },
+      { num: 31, nome: 'Capadócia', categoria: 'Masculino', exclusivo: false, arabe: false, tone: ['#334155', '#cbd5e1'], inspiracao: 'Azzaro Pour Homme — Azzaro', notas: 'Fougère aromático tradicional com especiarias.', img: 'img/capadocia.jpg' },
+      { num: 32, nome: 'Fera', categoria: 'Masculino', exclusivo: false, arabe: false, tone: ['#3f2e21', '#d97706'], inspiracao: 'Animale For Men', notas: 'Oriental amadeirado intenso e sedutor.', img: 'img/fera.jpg' },
+      { num: 33, nome: 'Maximum', categoria: 'Masculino', exclusivo: false, arabe: false, tone: ['#1f2937', '#6b7280'], inspiracao: 'Hugo Boss Bottled', notas: 'Amadeirado especiado equilibrado para trabalho e lazer.', img: 'img/maximum.jpg' },
+      { num: 34, nome: 'Soberano', categoria: 'Masculino', exclusivo: false, arabe: false, tone: ['#0c4a6e', '#22d3ee'], inspiracao: 'Invictus — Paco Rabanne', notas: 'Aquático amadeirado energético e vitorioso.', img: 'img/soberano.jpg' },
+      { num: 35, nome: 'Sentimento', categoria: 'Masculino', exclusivo: false, arabe: false, tone: ['#18181b', '#ef4444'], inspiracao: 'Silver Scent Intense — Jacques Bogart', notas: 'Oriental amadeirado encorpado de longa duração.', img: 'img/sentimento.jpg' },
+      { num: 36, nome: 'Oud Röyalë', categoria: 'Masculino', exclusivo: true, arabe: true, tone: ['#27160c', '#eab308'], inspiracao: 'Asad — Lattafa', notas: 'Oriental especiado árabe com pimenta, baunilha e madeiras.', img: 'img/oud-royale.jpg' },
+      { num: 37, nome: 'Rhino Royale', categoria: 'Masculino', exclusivo: true, arabe: true, tone: ['#09090b', '#f59e0b'], inspiracao: 'Exclusivo Árabe', notas: 'Assinatura árabe imponente com presença marcante.', img: 'img/rhino-royale.jpg' },
 
       // Infantil (1)
-      { num: 38, nome: 'Aventura', categoria: 'Infantil', exclusivo: true, arabe: false, tone: ['#0077b6', '#00f5d4'], inspiracao: 'Perfume Infantil Masculino • Criação Exclusiva', notas: 'Para meninos a partir de 5 anos — energia, divertido e perfeito para o dia a dia.' },
+      { num: 38, nome: 'Aventura', categoria: 'Infantil', exclusivo: true, arabe: false, tone: ['#0077b6', '#00f5d4'], inspiracao: 'Perfume Infantil Masculino • Criação Exclusiva', notas: 'Para meninos a partir de 5 anos — energia, divertido e perfeito para o dia a dia.', img: 'img/aventura.jpg' },
     ];
 
     let activeContext = {
@@ -884,9 +885,6 @@
       return `
         <div class="relative h-48 rounded-2xl overflow-hidden flex items-center justify-center mb-4 border border-sky-100/80 dark:border-sky-800/70"
           style="background: linear-gradient(135deg, ${c1}26 0%, ${c2}30 100%);">
-          <div class="absolute top-2.5 left-2.5 z-10 px-2 py-0.5 rounded-md bg-white/90 dark:bg-slate-950/80 backdrop-blur-sm font-mono text-[10px] font-bold text-slate-700 dark:text-slate-200">
-            #${String(perfume.num).padStart(2, '0')}
-          </div>
           <div class="absolute bottom-2.5 right-2.5 z-10 px-2 py-0.5 rounded-md bg-white/90 dark:bg-slate-950/80 backdrop-blur-sm text-[10px] font-extrabold text-oz-dark dark:text-oz-teal">
             17ml
           </div>
