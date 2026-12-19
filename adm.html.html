@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel ADM | Diamond Team — Ozonteck</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fonte Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            oz: {
+              dark: '#023e8a',
+              primary: '#0077b6',
+              cyan: '#00b4d8',
+              teal: '#00f5d4',
+              lightbg: '#f6fbff',
+              darkbg: '#041221',
+              darkcard: '#091f36',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .oz-gradient {
+      background: linear-gradient(135deg, #023e8a 0%, #0077b6 45%, #00b4d8 78%, #00f5d4 100%);
+    }
+  </style>
+</head>
+<body class="bg-oz-lightbg text-slate-800 dark:bg-oz-darkbg dark:text-slate-100 font-sans antialiased transition-colors duration-300 min-h-screen flex flex-col">
+
+  <!-- Cabeçalho -->
+  <header class="sticky top-0 z-50 backdrop-blur-xl bg-white/85 dark:bg-oz-darkbg/90 border-b border-sky-100 dark:border-sky-900/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl oz-gradient flex items-center justify-center shadow-md shadow-oz-primary/25">
+          <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="font-extrabold text-sm sm:text-base tracking-tight text-oz-dark dark:text-white">Painel ADM</div>
+          <div class="text-[10px] sm:text-xs font-bold tracking-widest uppercase text-oz-primary dark:text-oz-teal">Diamond Team | Ozonteck</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <a href="index.html" class="px-3.5 py-2 rounded-xl bg-sky-50 dark:bg-oz-darkcard border border-sky-200/80 dark:border-sky-800 text-xs sm:text-sm font-bold text-oz-dark dark:text-white hover:border-oz-cyan transition-colors">
+          ← Ver Landing Page
+        </a>
+        <button id="theme-toggle" type="button" onclick="toggleTheme()" title="Alternar tema claro/escuro"
+          class="p-2.5 rounded-xl bg-sky-50 dark:bg-oz-darkcard border border-sky-200/80 dark:border-sky-800 text-oz-dark dark:text-oz-teal hover:bg-sky-100 dark:hover:bg-sky-900/60 transition-colors">
+          <svg class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line>
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast de notificações -->
+  <div id="toast-container" class="fixed top-20 right-4 z-[60] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Conteúdo Principal -->
+  <main class="flex-1 py-10 sm:py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Tela de Login -->
+      <div id="adm-login-screen" class="max-w-md mx-auto mt-8 rounded-3xl bg-white dark:bg-oz-darkcard border border-sky-200/80 dark:border-sky-800 p-8 shadow-xl">
+        <div class="w-14 h-14 rounded-2xl oz-gradient flex items-center justify-center mx-auto mb-5 shadow-lg shadow-oz-primary/25">
+          <svg class="w-7 h-7 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </div>
+        <h1 class="text-2xl font-black text-center text-slate-900 dark:text-white mb-1">Acesso Administrativo</h1>
+        <p class="text-xs text-center text-slate-500 dark:text-slate-400 mb-6">
+          Digite a senha do painel para gerenciar afiliados, liberações e pré-cadastros.
+        </p>
+        <form onsubmit="handleAdmLogin(event)" class="space-y-4">
+          <div>
+            <label for="adm-password-input" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Senha do Painel</label>
+            <input type="password" id="adm-password-input" required placeholder="•••••••••••"
+              class="w-full px-4 py-3 rounded-xl border border-sky-200 dark:border-sky-800 bg-oz-lightbg dark:bg-oz-darkbg text-sm focus:outline-none focus:ring-2 focus:ring-oz-cyan" />
+          </div>
+          <p id="adm-login-error" class="hidden text-xs text-rose-600 dark:text-rose-400 font-semibold">
+            Senha incorreta. Tente novamente.
+          </p>
+          <button type="submit" class="w-full py-3.5 rounded-xl oz-gradient text-white font-extrabold text-sm shadow-md hover:opacity-95 transition-opacity">
+            Entrar no Painel ADM
+          </button>
+        </form>
+        <div class="mt-5 p-3 rounded-xl bg-sky-50 dark:bg-slate-800/70 text-center text-[11px] text-slate-500 dark:text-slate-400">
+          Senha padrão: <code class="font-mono font-bold text-oz-primary dark:text-oz-teal">diamond2026</code>
+        </div>
+      </div>
+
+      <!-- Dashboard Logado -->
+      <div id="adm-dashboard" class="hidden space-y-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h1 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">Painel ADM — Diamond Team</h1>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+              Gerencie pagamentos, liberações de links <code class="font-mono">?ref=...</code> e pré-cadastros recebidos.
+            </p>
+          </div>
+          <button type="button" onclick="handleAdmLogout()"
+            class="self-start sm:self-auto px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+            Sair do Painel
+          </button>
+        </div>
+
+        <!-- Cards de Resumo -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="rounded-2xl bg-white dark:bg-oz-darkcard border border-sky-200/80 dark:border-sky-800 p-5 shadow-sm">
+            <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Links Cadastrados</div>
+            <div id="stat-total-links" class="text-3xl font-black text-oz-dark dark:text-white">0</div>
+          </div>
+          <div class="rounded-2xl bg-white dark:bg-oz-darkcard border border-sky-200/80 dark:border-sky-800 p-5 shadow-sm">
+            <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Links Liberados</div>
+            <div id="stat-liberados" class="text-3xl font-black text-emerald-600 dark:text-emerald-400">0</div>
+          </div>
+          <div class="rounded-2xl bg-white dark:bg-oz-darkcard border border-sky-200/80 dark:border-sky-800 p-5 shadow-sm">
+            <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Aguardando Liberação</div>
+            <div id="stat-pendentes" class="text-3xl font-black text-amber-500">0</div>
+          </div>
+          <div class="rounded-2xl bg-white dark:bg-oz-darkcard border border-sky-200/80 dark:border-sky-800 p-5 shadow-sm">
+            <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Pré-Cadastros Recebidos</div>
+            <div id="stat-leads" class="text-3xl font-black text-oz-primary dark:text-oz-teal">0</div>
+          </div>
+        </div>
+
+        <!-- Cadastro Manual de Afiliado -->
+        <div class="rounded-3xl bg-white dark:bg-oz-darkcard border border-sky-200/80 dark:border-sky-800 p-6 shadow-sm">
+          <h2 class="text-lg font-bold text-slate-900 dark:text-white mb-4">Cadastrar Novo Afiliado Manualmente</h2>
+          <form onsubmit="handleAdmAddAffiliate(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">Slug *</label>
+              <input type="text" id="adm-new-slug" required placeholder="maria" class="w-full px-3 py-2 rounded-lg border border-sky-200 dark:border-sky-800 bg-oz-lightbg dark:bg-oz-darkbg text-xs focus:ring-2 focus:ring-oz-cyan focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">Nome completo *</label>
+              <input type="text" id="adm-new-nome" required placeholder="Maria Souza" class="w-full px-3 py-2 rounded-lg border border-sky-200 dark:border-sky-800 bg-oz-lightbg dark:bg-oz-darkbg text-xs focus:ring-2 focus:ring-oz-cyan focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">WhatsApp *</label>
+              <input type="text" id="adm-new-wa" required placeholder="5585999990000" class="w-full px-3 py-2 rounded-lg border border-sky-200 dark:border-sky-800 bg-oz-lightbg dark:bg-oz-darkbg text-xs focus:ring-2 focus:ring-oz-cyan focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">Link / Sponsor ID *</label>
+              <input type="text" id="adm-new-sponsor" required placeholder="UUID ou URL Ozonteck" class="w-full px-3 py-2 rounded-lg border border-sky-200 dark:border-sky-800 bg-oz-lightbg dark:bg-oz-darkbg text-xs focus:ring-2 focus:ring-oz-cyan focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">Pagamento</label>
+              <select id="adm-new-pag" class="w-full px-3 py-2 rounded-lg border border-sky-200 dark:border-sky-800 bg-oz-lightbg dark:bg-oz-darkbg text-xs focus:ring-2 focus:ring-oz-cyan focus:outline-none">
+                <option value="Pago">Pago</option>
+                <option value="Aguardando Pagamento">Aguardando Pagamento</option>
+              </select>
+            </div>
+            <button type="submit" class="py-2 px-4 rounded-lg oz-gradient text-white font-bold text-xs shadow-sm hover:opacity-95 transition-opacity h-[34px]">
+              + Adicionar
+            </button>
+          </form>
+        </div>
+
+        <!-- Tabela de Links de Afiliados -->
+        <div class="rounded-3xl bg-white dark:bg-oz-darkcard border border-sky-200/80 dark:border-sky-800 overflow-hidden shadow-sm">
+          <div class="p-6 border-b border-sky-100 dark:border-sky-900 flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-lg font-bold text-slate-900 dark:text-white">Links de Afiliados</h2>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Chave: <code class="font-mono">diamond_team_links_demo</code></span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-sky-50/70 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 uppercase tracking-wider text-[10px]">
+                  <th class="px-5 py-3 font-bold">Slug / Afiliado</th>
+                  <th class="px-5 py-3 font-bold">WhatsApp</th>
+                  <th class="px-5 py-3 font-bold">Sponsor ID</th>
+                  <th class="px-5 py-3 font-bold">Pagamento</th>
+                  <th class="px-5 py-3 font-bold">Status</th>
+                  <th class="px-5 py-3 font-bold text-right">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="adm-links-tbody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tabela de Pré-Cadastros Recebidos -->
+        <div class="rounded-3xl bg-white dark:bg-oz-darkcard border border-sky-200/80 dark:border-sky-800 overflow-hidden shadow-sm">
+          <div class="p-6 border-b border-sky-100 dark:border-sky-900 flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-lg font-bold text-slate-900 dark:text-white">Pré-Cadastros Recebidos</h2>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Compatível com <code class="font-mono">diamond_team_cadastros</code></span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-sky-50/70 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 uppercase tracking-wider text-[10px]">
+                  <th class="px-5 py-3 font-bold">Protocolo</th>
+                  <th class="px-5 py-3 font-bold">Nome</th>
+                  <th class="px-5 py-3 font-bold">WhatsApp</th>
+                  <th class="px-5 py-3 font-bold">Cidade / UF</th>
+                  <th class="px-5 py-3 font-bold">Líder</th>
+                  <th class="px-5 py-3 font-bold">Sponsor ID</th>
+                </tr>
+              </thead>
+              <tbody id="adm-leads-tbody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const LINKS_KEY = 'diamond_team_links_demo';
+    const LEADS_KEY = 'diamond_team_cadastros';
+    const LEADS_DEMO_KEY = 'diamond_team_leads_demo';
+    const THEME_KEY = 'oz_theme_demo';
+    const ADM_PASS = 'diamond2026';
+
+    const DEFAULT_AFFILIATE = {
+      slug: 'felipe',
+      nome: 'Felipe Sousa',
+      whatsapp: '5527999644340',
+      sponsor: '0a078e87-8579-4f2f-bf50-c3380db3861d',
+      pagamento_status: 'Pago',
+      status: 'Liberado',
+    };
+
+    function getLinks() {
+      try {
+        const raw = localStorage.getItem(LINKS_KEY);
+        if (!raw) {
+          localStorage.setItem(LINKS_KEY, JSON.stringify([DEFAULT_AFFILIATE]));
+          return [DEFAULT_AFFILIATE];
+        }
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) && parsed.length > 0 ? parsed : [DEFAULT_AFFILIATE];
+      } catch (e) {
+        return [DEFAULT_AFFILIATE];
+      }
+    }
+
+    function saveLinks(list) {
+      localStorage.setItem(LINKS_KEY, JSON.stringify(list));
+    }
+
+    function getLeads() {
+      try {
+        const primary = JSON.parse(localStorage.getItem(LEADS_KEY) || '[]');
+        const demo = JSON.parse(localStorage.getItem(LEADS_DEMO_KEY) || '[]');
+        return [...(Array.isArray(primary) ? primary : []), ...(Array.isArray(demo) ? demo : [])];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function extractSponsorId(input) {
+      const val = String(input || '').trim();
+      const match = val.match(/[?&]sponsor=([a-zA-Z0-9-]+)/i);
+      return match && match[1] ? match[1] : val.replace(/\s+/g, '');
+    }
+
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const colors = {
+        success: 'bg-emerald-600 text-white',
+        error: 'bg-rose-600 text-white',
+        info: 'bg-oz-dark text-white',
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-xl text-xs sm:text-sm font-semibold transition-all duration-300 ${colors[type] || colors.info}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
+      }, 3200);
+    }
+
+    function copyText(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Link copiado para a área de transferência!', 'success');
+      } catch (err) {
+        showToast('Não foi possível copiar o link.', 'error');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+    }
+
+    function handleAdmLogin(e) {
+      e.preventDefault();
+      const pass = document.getElementById('adm-password-input').value;
+      const err = document.getElementById('adm-login-error');
+      if (pass === ADM_PASS) {
+        err.classList.add('hidden');
+        document.getElementById('adm-login-screen').classList.add('hidden');
+        document.getElementById('adm-dashboard').classList.remove('hidden');
+        renderAdmDashboard();
+        showToast('Bem-vindo ao Painel ADM!', 'success');
+      } else {
+        err.classList.remove('hidden');
+      }
+    }
+
+    function handleAdmLogout() {
+      document.getElementById('adm-dashboard').classList.add('hidden');
+      document.getElementById('adm-login-screen').classList.remove('hidden');
+      document.getElementById('adm-password-input').value = '';
+    }
+
+    function buildBaseLandingUrl() {
+      return window.location.href.split('?')[0].split('#')[0].replace(/adm\.html$/i, 'index.html');
+    }
+
+    function renderAdmDashboard() {
+      const links = getLinks();
+      const leads = getLeads();
+
+      document.getElementById('stat-total-links').textContent = links.length;
+      document.getElementById('stat-liberados').textContent = links.filter(l => l.status === 'Liberado').length;
+      document.getElementById('stat-pendentes').textContent = links.filter(l => l.status !== 'Liberado').length;
+      document.getElementById('stat-leads').textContent = leads.length;
+
+      const baseUrl = buildBaseLandingUrl();
+      const linksTbody = document.getElementById('adm-links-tbody');
+      linksTbody.innerHTML = links.map(l => {
+        const pagBadge = l.pagamento_status === 'Pago'
+          ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300'
+          : 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300';
+        const statusBadge = l.status === 'Liberado'
+          ? 'bg-sky-100 text-sky-700 dark:bg-sky-900/40 dark:text-sky-300'
+          : (l.status === 'Bloqueado'
+            ? 'bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300'
+            : 'bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200');
+        const fullUrl = `${baseUrl}?ref=${encodeURIComponent(l.slug)}`;
+
+        return `
+          <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors">
+            <td class="px-5 py-3.5">
+              <div class="font-bold text-slate-900 dark:text-white">${l.nome}</div>
+              <div class="font-mono text-[11px] text-oz-primary dark:text-oz-teal">?ref=${l.slug}</div>
+            </td>
+            <td class="px-5 py-3.5 text-slate-600 dark:text-slate-300">${l.whatsapp}</td>
+            <td class="px-5 py-3.5 font-mono text-[11px] text-slate-500 dark:text-slate-400 max-w-[160px] truncate" title="${l.sponsor}">${l.sponsor}</td>
+            <td class="px-5 py-3.5">
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-bold ${pagBadge}">${l.pagamento_status}</span>
+            </td>
+            <td class="px-5 py-3.5">
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-bold ${statusBadge}">${l.status}</span>
+            </td>
+            <td class="px-5 py-3.5 text-right whitespace-nowrap space-x-1.5">
+              <button onclick="admAction('${l.slug}', 'pago_liberar')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-[11px]">Confirmar Pago + Liberar</button>
+              <button onclick="admAction('${l.slug}', 'liberar')" class="px-2.5 py-1.5 rounded-lg bg-oz-primary hover:bg-oz-dark text-white font-semibold text-[11px]">Liberar</button>
+              <button onclick="admAction('${l.slug}', 'bloquear')" class="px-2.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-semibold text-[11px]">Bloquear</button>
+              <button onclick="copyText('${fullUrl}')" class="px-2.5 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-white font-semibold text-[11px]">Copiar Link</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      const leadsTbody = document.getElementById('adm-leads-tbody');
+      if (leads.length === 0) {
+        leadsTbody.innerHTML = `<tr><td colspan="6" class="px-5 py-8 text-center text-slate-500 dark:text-slate-400">Nenhum pré-cadastro recebido ainda.</td></tr>`;
+      } else {
+        leadsTbody.innerHTML = leads.map(item => `
+          <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
+            <td class="px-5 py-3.5 font-mono font-bold text-oz-primary dark:text-oz-teal">${item.id || item.protocolo || '-'}</td>
+            <td class="px-5 py-3.5 font-semibold text-slate-900 dark:text-white">${item.nome || '-'}</td>
+            <td class="px-5 py-3.5 text-slate-600 dark:text-slate-300">${item.whatsapp || '-'}</td>
+            <td class="px-5 py-3.5 text-slate-600 dark:text-slate-300">${item.cidadeUf || item.cidade || '-'}</td>
+            <td class="px-5 py-3.5 text-slate-700 dark:text-slate-200">${item.lider_nome || item.lider || '-'}</td>
+            <td class="px-5 py-3.5 font-mono text-[11px] text-slate-500 dark:text-slate-400 max-w-[150px] truncate">${item.sponsor_id || item.sponsor || '-'}</td>
+          </tr>
+        `).join('');
+      }
+    }
+
+    function admAction(slug, action) {
+      const links = getLinks();
+      const idx = links.findIndex(l => l.slug === slug);
+      if (idx === -1) return;
+      if (action === 'pago_liberar') {
+        links[idx].pagamento_status = 'Pago';
+        links[idx].status = 'Liberado';
+        showToast(`${slug}: Pagamento confirmado e link liberado!`, 'success');
+      } else if (action === 'liberar') {
+        links[idx].status = 'Liberado';
+        showToast(`${slug}: Link liberado!`, 'success');
+      } else if (action === 'bloquear') {
+        links[idx].status = 'Bloqueado';
+        showToast(`${slug}: Link bloqueado.`, 'info');
+      }
+      saveLinks(links);
+      renderAdmDashboard();
+    }
+
+    function handleAdmAddAffiliate(e) {
+      e.preventDefault();
+      const slug = document.getElementById('adm-new-slug').value.trim().toLowerCase().replace(/[^a-z0-9-_]/g, '');
+      const nome = document.getElementById('adm-new-nome').value.trim();
+      const whatsapp = document.getElementById('adm-new-wa').value.trim();
+      const sponsor = extractSponsorId(document.getElementById('adm-new-sponsor').value.trim());
+      const pagamento_status = document.getElementById('adm-new-pag').value;
+      const status = pagamento_status === 'Pago' ? 'Liberado' : 'Pendente';
+      const links = getLinks();
+      if (links.some(l => l.slug === slug)) {
+        showToast(`Já existe um afiliado com o slug "${slug}".`, 'error');
+        return;
+      }
+      links.push({ slug, nome, whatsapp, sponsor, pagamento_status, status });
+      saveLinks(links);
+      e.target.reset();
+      renderAdmDashboard();
+      showToast(`Afiliado "${nome}" adicionado com sucesso!`, 'success');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      if (localStorage.getItem(THEME_KEY) === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+      getLinks();
+    });
+  </script>
+</body>
+</html>
