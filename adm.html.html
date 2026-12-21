@@ -11,16 +11,16 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Inter', 'sans-serif'] },
-          colors: {
-            oz: {
-              dark: '#023e8a',
-              primary: '#0077b6',
-              cyan: '#00b4d8',
+    const API_URL = 'https://script.google.com/macros/s/AKfycbx7WN4c41WWC0NLHRF6mtIEOvdM7EOypd2Z8a8DErLOonRljzfpbmk4_4r_fjBr1gQA/exec';
+    const LINKS_KEY = 'diamond_team_links_demo';
+    const LEADS_KEY = 'diamond_team_cadastros';
+    const LEADS_DEMO_KEY = 'diamond_team_leads_demo';
+    const THEME_KEY = 'oz_theme_demo';
+    const ADM_PASS = 'diamond2026';
+
+    let remoteAffiliates = [];
+    let remoteLeads = [];
+    let currentAdmPass = '';
               teal: '#00f5d4',
               lightbg: '#f6fbff',
               darkbg: '#041221',
@@ -301,31 +301,16 @@
       const textarea = document.createElement('textarea');
       textarea.value = text;
       textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        document.execCommand('copy');
-        showToast('Link copiado para a área de transferência!', 'success');
-      } catch (err) {
-        showToast('Não foi possível copiar o link.', 'error');
-      }
-      document.body.removeChild(textarea);
-    }
-
-    function toggleTheme() {
-      const isDark = document.documentElement.classList.toggle('dark');
-      localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
-    }
-
-    function handleAdmLogin(e) {
+    async function handleAdmLogin(e) {
       e.preventDefault();
       const pass = document.getElementById('adm-password-input').value;
       const err = document.getElementById('adm-login-error');
       if (pass === ADM_PASS) {
+        currentAdmPass = pass;
         err.classList.add('hidden');
         document.getElementById('adm-login-screen').classList.add('hidden');
         document.getElementById('adm-dashboard').classList.remove('hidden');
+        await syncFromSheet();
         renderAdmDashboard();
         showToast('Bem-vindo ao Painel ADM!', 'success');
       } else {
@@ -333,7 +318,22 @@
       }
     }
 
+    async function syncFromSheet() {
+      if (!API_URL || API_URL.includes('COLE_AQUI')) return;
+      try {
+        const res = await fetch(`${API_URL}?action=getAll&pass=${encodeURIComponent(currentAdmPass || ADM_PASS)}`);
+        const data = await res.json();
+        if (data && data.ok) {
+          if (Array.isArray(data.affiliates)) remoteAffiliates = data.affiliates;
+          if (Array.isArray(data.leads)) remoteLeads = data.leads;
+        }
+      } catch (err) {
+        console.warn('Falha ao sincronizar com a planilha:', err);
+      }
+    }
+
     function handleAdmLogout() {
+      currentAdmPass = '';
       document.getElementById('adm-dashboard').classList.add('hidden');
       document.getElementById('adm-login-screen').classList.remove('hidden');
       document.getElementById('adm-password-input').value = '';
@@ -344,8 +344,8 @@
     }
 
     function renderAdmDashboard() {
-      const links = getLinks();
-      const leads = getLeads();
+      const links = remoteAffiliates.length > 0 ? remoteAffiliates : getLinks();
+      const leads = remoteLeads.length > 0 ? remoteLeads : getLeads();
 
       document.getElementById('stat-total-links').textContent = links.length;
       document.getElementById('stat-liberados').textContent = links.filter(l => l.status === 'Liberado').length;
@@ -379,53 +379,42 @@
             <td class="px-5 py-3.5">
               <span class="px-2.5 py-1 rounded-full text-[10px] font-bold ${statusBadge}">${l.status}</span>
             </td>
-            <td class="px-5 py-3.5 text-right whitespace-nowrap space-x-1.5">
-              <button onclick="admAction('${l.slug}', 'pago_liberar')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-[11px]">Confirmar Pago + Liberar</button>
-              <button onclick="admAction('${l.slug}', 'liberar')" class="px-2.5 py-1.5 rounded-lg bg-oz-primary hover:bg-oz-dark text-white font-semibold text-[11px]">Liberar</button>
-              <button onclick="admAction('${l.slug}', 'bloquear')" class="px-2.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-semibold text-[11px]">Bloquear</button>
-              <button onclick="copyText('${fullUrl}')" class="px-2.5 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-white font-semibold text-[11px]">Copiar Link</button>
-            </td>
-          </tr>
-        `;
-      }).join('');
-
-      const leadsTbody = document.getElementById('adm-leads-tbody');
-      if (leads.length === 0) {
-        leadsTbody.innerHTML = `<tr><td colspan="6" class="px-5 py-8 text-center text-slate-500 dark:text-slate-400">Nenhum pré-cadastro recebido ainda.</td></tr>`;
-      } else {
-        leadsTbody.innerHTML = leads.map(item => `
-          <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
-            <td class="px-5 py-3.5 font-mono font-bold text-oz-primary dark:text-oz-teal">${item.id || item.protocolo || '-'}</td>
-            <td class="px-5 py-3.5 font-semibold text-slate-900 dark:text-white">${item.nome || '-'}</td>
-            <td class="px-5 py-3.5 text-slate-600 dark:text-slate-300">${item.whatsapp || '-'}</td>
-            <td class="px-5 py-3.5 text-slate-600 dark:text-slate-300">${item.cidadeUf || item.cidade || '-'}</td>
-            <td class="px-5 py-3.5 text-slate-700 dark:text-slate-200">${item.lider_nome || item.lider || '-'}</td>
-            <td class="px-5 py-3.5 font-mono text-[11px] text-slate-500 dark:text-slate-400 max-w-[150px] truncate">${item.sponsor_id || item.sponsor || '-'}</td>
-          </tr>
-        `).join('');
-      }
-    }
-
-    function admAction(slug, action) {
+    async function admAction(slug, action) {
+      const payload = { action: 'updateStatus', pass: currentAdmPass || ADM_PASS, slug };
       const links = getLinks();
       const idx = links.findIndex(l => l.slug === slug);
-      if (idx === -1) return;
+
       if (action === 'pago_liberar') {
-        links[idx].pagamento_status = 'Pago';
-        links[idx].status = 'Liberado';
+        payload.pagamento_status = 'Pago';
+        payload.status = 'Liberado';
+        if (idx !== -1) {
+          links[idx].pagamento_status = 'Pago';
+          links[idx].status = 'Liberado';
+        }
         showToast(`${slug}: Pagamento confirmado e link liberado!`, 'success');
       } else if (action === 'liberar') {
-        links[idx].status = 'Liberado';
+        payload.status = 'Liberado';
+        if (idx !== -1) links[idx].status = 'Liberado';
         showToast(`${slug}: Link liberado!`, 'success');
       } else if (action === 'bloquear') {
-        links[idx].status = 'Bloqueado';
+        payload.status = 'Bloqueado';
+        if (idx !== -1) links[idx].status = 'Bloqueado';
         showToast(`${slug}: Link bloqueado.`, 'info');
       }
+
       saveLinks(links);
+      if (API_URL && !API_URL.includes('COLE_AQUI')) {
+        try {
+          await fetch(API_URL, { method: 'POST', body: JSON.stringify(payload) });
+          await syncFromSheet();
+        } catch (err) {
+          console.warn('Erro ao atualizar planilha:', err);
+        }
+      }
       renderAdmDashboard();
     }
 
-    function handleAdmAddAffiliate(e) {
+    async function handleAdmAddAffiliate(e) {
       e.preventDefault();
       const slug = document.getElementById('adm-new-slug').value.trim().toLowerCase().replace(/[^a-z0-9-_]/g, '');
       const nome = document.getElementById('adm-new-nome').value.trim();
@@ -433,13 +422,25 @@
       const sponsor = extractSponsorId(document.getElementById('adm-new-sponsor').value.trim());
       const pagamento_status = document.getElementById('adm-new-pag').value;
       const status = pagamento_status === 'Pago' ? 'Liberado' : 'Pendente';
+      const newRecord = { slug, nome, whatsapp, sponsor, pagamento_status, status };
+
       const links = getLinks();
       if (links.some(l => l.slug === slug)) {
         showToast(`Já existe um afiliado com o slug "${slug}".`, 'error');
         return;
       }
-      links.push({ slug, nome, whatsapp, sponsor, pagamento_status, status });
+      links.push(newRecord);
       saveLinks(links);
+
+      if (API_URL && !API_URL.includes('COLE_AQUI')) {
+        try {
+          await fetch(API_URL, { method: 'POST', body: JSON.stringify({ action: 'requestLink', ...newRecord }) });
+          await syncFromSheet();
+        } catch (err) {
+          console.warn('Erro ao salvar afiliado na planilha:', err);
+        }
+      }
+
       e.target.reset();
       renderAdmDashboard();
       showToast(`Afiliado "${nome}" adicionado com sucesso!`, 'success');
