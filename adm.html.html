@@ -41,7 +41,7 @@
 
   <!-- Cabeçalho -->
   <header class="sticky top-0 z-50 backdrop-blur-xl bg-white/85 dark:bg-oz-darkbg/90 border-b border-sky-100 dark:border-sky-900/60">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+    <div class="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
       <div class="flex items-center gap-2.5">
         <div class="w-9 h-9 rounded-xl oz-gradient flex items-center justify-center shadow-md shadow-oz-primary/25">
           <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -79,8 +79,8 @@
   <div id="toast-container" class="fixed top-20 right-4 z-[60] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
   <!-- Conteúdo Principal -->
-  <main class="flex-1 py-10 sm:py-14">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <main class="flex-1 py-8 sm:py-12">
+    <div class="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
 
       <!-- Tela de Login -->
       <div id="adm-login-screen" class="max-w-md mx-auto mt-8 rounded-3xl bg-white dark:bg-oz-darkcard border border-sky-200/80 dark:border-sky-800 p-8 shadow-xl">
@@ -225,6 +225,7 @@
                   <th class="px-5 py-3 font-bold">Cidade / UF</th>
                   <th class="px-5 py-3 font-bold">Líder</th>
                   <th class="px-5 py-3 font-bold">Sponsor ID</th>
+                  <th class="px-5 py-3 font-bold text-right">Ações</th>
                 </tr>
               </thead>
               <tbody id="adm-leads-tbody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
@@ -270,12 +271,12 @@
   <!-- Modal Confirmar Exclusão -->
   <div id="delete-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this)closeDeleteModal()">
     <div class="w-full max-w-sm rounded-3xl bg-white dark:bg-oz-darkcard border border-rose-200 dark:border-rose-900 p-6 shadow-2xl space-y-4">
-      <h3 class="text-lg font-black text-slate-900 dark:text-white">Excluir Afiliado</h3>
+      <h3 id="delete-modal-title" class="text-lg font-black text-slate-900 dark:text-white">Excluir Afiliado</h3>
       <p class="text-xs text-slate-600 dark:text-slate-300">
-        Tem certeza que deseja excluir o link <strong id="delete-slug-label" class="font-mono text-rose-600 dark:text-rose-400"></strong>? Ele será removido também da planilha Google.
+        Tem certeza que deseja excluir <strong id="delete-slug-label" class="font-mono text-rose-600 dark:text-rose-400"></strong>? Ele será removido também da planilha Google.
       </p>
       <div class="flex gap-2 pt-1">
-        <button type="button" onclick="confirmDeleteAffiliate()" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs">Sim, Excluir</button>
+        <button type="button" onclick="confirmDelete()" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs">Sim, Excluir</button>
         <button type="button" onclick="closeDeleteModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200">Cancelar</button>
       </div>
     </div>
@@ -293,6 +294,8 @@
     let remoteLeads = [];
     let currentAdmPass = '';
     let pendingDeleteSlug = '';
+    let pendingDeleteType = 'affiliate';
+    let pendingDeleteId = '';
 
     const DEFAULT_AFFILIATE = {
       slug: 'felipe',
@@ -527,18 +530,26 @@
 
       const leadsTbody = document.getElementById('adm-leads-tbody');
       if (leads.length === 0) {
-        leadsTbody.innerHTML = `<tr><td colspan="6" class="px-5 py-8 text-center text-slate-500 dark:text-slate-400">Nenhum pré-cadastro recebido ainda.</td></tr>`;
+        leadsTbody.innerHTML = `<tr><td colspan="7" class="px-5 py-8 text-center text-slate-500 dark:text-slate-400">Nenhum pré-cadastro recebido ainda.</td></tr>`;
       } else {
-        leadsTbody.innerHTML = leads.map(item => `
+        leadsTbody.innerHTML = leads.map(item => {
+          const leadId = item.id || item.protocolo || '';
+          return `
           <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
-            <td class="px-5 py-3.5 font-mono font-bold text-oz-primary dark:text-oz-teal">${item.id || item.protocolo || '-'}</td>
+            <td class="px-5 py-3.5 font-mono font-bold text-oz-primary dark:text-oz-teal">${leadId || '-'}</td>
             <td class="px-5 py-3.5 font-semibold text-slate-900 dark:text-white">${item.nome || '-'}</td>
             <td class="px-5 py-3.5 text-slate-600 dark:text-slate-300">${item.whatsapp || '-'}</td>
             <td class="px-5 py-3.5 text-slate-600 dark:text-slate-300">${item.cidadeUf || item.cidade || '-'}</td>
             <td class="px-5 py-3.5 text-slate-700 dark:text-slate-200">${item.lider_nome || item.lider || '-'}</td>
             <td class="px-5 py-3.5 font-mono text-[11px] text-slate-500 dark:text-slate-400 max-w-[150px] truncate" title="${item.sponsor_id || item.sponsor || ''}">${item.sponsor_id || item.sponsor || '-'}</td>
+            <td class="px-5 py-3.5 text-right whitespace-nowrap">
+              <button onclick="openDeleteLeadModal('${leadId}', '${(item.nome || '').replace(/'/g, '')}')" class="px-2.5 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 dark:bg-rose-950/60 dark:hover:bg-rose-900/70 text-rose-700 dark:text-rose-300 font-semibold text-[11px] transition-colors">
+                Excluir
+              </button>
+            </td>
           </tr>
-        `).join('');
+        `;
+        }).join('');
       }
     }
 
@@ -595,14 +606,78 @@
     }
 
     function openDeleteModal(slug) {
+      pendingDeleteType = 'affiliate';
       pendingDeleteSlug = slug;
+      pendingDeleteId = '';
+      document.getElementById('delete-modal-title').textContent = 'Excluir Afiliado';
       document.getElementById('delete-slug-label').textContent = `?ref=${slug}`;
+      document.getElementById('delete-modal').classList.remove('hidden');
+    }
+
+    function openDeleteLeadModal(id, nome) {
+      pendingDeleteType = 'lead';
+      pendingDeleteId = id;
+      pendingDeleteSlug = '';
+      document.getElementById('delete-modal-title').textContent = 'Excluir Pré-Cadastro';
+      document.getElementById('delete-slug-label').textContent = nome ? `${id} (${nome})` : id;
       document.getElementById('delete-modal').classList.remove('hidden');
     }
 
     function closeDeleteModal() {
       pendingDeleteSlug = '';
+      pendingDeleteId = '';
       document.getElementById('delete-modal').classList.add('hidden');
+    }
+
+    async function confirmDelete() {
+      if (pendingDeleteType === 'lead') {
+        await confirmDeleteLead();
+      } else {
+        await confirmDeleteAffiliate();
+      }
+    }
+
+    async function confirmDeleteLead() {
+      const id = pendingDeleteId;
+      if (!id) return;
+      closeDeleteModal();
+
+      // Remove do localStorage (ambas as chaves)
+      try {
+        const primary = JSON.parse(localStorage.getItem(LEADS_KEY) || '[]');
+        localStorage.setItem(LEADS_KEY, JSON.stringify(primary.filter(item => String(item.id || item.protocolo || '') !== String(id))));
+        const demo = JSON.parse(localStorage.getItem(LEADS_DEMO_KEY) || '[]');
+        localStorage.setItem(LEADS_DEMO_KEY, JSON.stringify(demo.filter(item => String(item.id || item.protocolo || '') !== String(id))));
+      } catch (e) {}
+      remoteLeads = remoteLeads.filter(item => String(item.id || item.protocolo || '') !== String(id));
+
+      if (API_URL && !API_URL.includes('COLE_AQUI')) {
+        try {
+          const res = await fetch(API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'deleteLead',
+              pass: currentAdmPass || ADM_PASS,
+              id
+            })
+          });
+          const text = await res.text();
+          let out;
+          try { out = JSON.parse(text); } catch (_) { out = null; }
+          if (out && out.ok) {
+            showToast(`Pré-cadastro "${id}" excluído da planilha!`, 'success');
+            await syncFromSheet();
+          } else {
+            showToast(`Erro ao excluir na planilha: ${(out && out.error) || text.slice(0, 120)}`, 'error');
+          }
+        } catch (err) {
+          showToast('Falha de conexão ao excluir pré-cadastro na planilha.', 'error');
+        }
+      } else {
+        showToast(`Pré-cadastro "${id}" excluído localmente.`, 'info');
+      }
+      renderAdmDashboard();
     }
 
     async function confirmDeleteAffiliate() {
