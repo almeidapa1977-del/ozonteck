@@ -1,4 +1,4 @@
-c<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
@@ -699,7 +699,7 @@ c<!DOCTYPE html>
 
   <script>
     // Configuração de afiliado e integração com Google Apps Script
-    const API_URL = 'https://script.google.com/macros/s/AKfycbx7WN4c41WWC0NLHRF6mtIEOvdM7EOypd2Z8a8DErLOonRljzfpbmk4_4r_fjBr1gQA/exec';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbwPMaplqkmwQe3hHfG4q4KVDQNO-T4V7_98FF1wy1Ka_J1TwF2JNpqV5Nx67AzQ8Mwg9Q/exec';
     const DEFAULT_SPONSOR = '0a078e87-8579-4f2f-bf50-c3380db3861d';
     const DEFAULT_LEADER = 'Felipe Sousa';
     const DEFAULT_WHATSAPP = '5527999644340';
@@ -1042,9 +1042,11 @@ c<!DOCTYPE html>
 
       if (API_URL && !API_URL.includes('COLE_AQUI')) {
         try {
-          const res = await fetch(`${API_URL}?action=getRef&ref=${encodeURIComponent(ref)}`);
+          const res = await fetch(`${API_URL}?action=getRef&ref=${encodeURIComponent(ref)}&_=${Date.now()}`, {
+            cache: 'no-store'
+          });
           const data = await res.json();
-          if (data && data.ok && data.sponsor_id) {
+          if (data && data.ok && data.status === 'Liberado' && data.sponsor_id) {
             applyContextToPage({
               slug: data.slug || ref,
               nome: data.nome || DEFAULT_LEADER,
@@ -1053,8 +1055,16 @@ c<!DOCTYPE html>
             });
             return;
           }
+          // Se a API respondeu que não está liberado (Pendente, Bloqueado ou não encontrado), volta para o Felipe
+          const motivo = (data && data.status) ? data.status : 'Pendente ou não liberado';
+          showToast(`Este link (?ref=${ref}) está ${motivo}. Redirecionado para ${DEFAULT_LEADER}.`, 'error');
+          applyContextToPage({ slug: 'felipe', nome: DEFAULT_LEADER, whatsapp: DEFAULT_WHATSAPP, sponsor: DEFAULT_SPONSOR });
+          return;
         } catch (err) {
           console.warn('Falha ao consultar afiliado no Apps Script:', err);
+          showToast(`Não foi possível validar ?ref=${ref} na planilha. Exibindo ${DEFAULT_LEADER}.`, 'error');
+          applyContextToPage({ slug: 'felipe', nome: DEFAULT_LEADER, whatsapp: DEFAULT_WHATSAPP, sponsor: DEFAULT_SPONSOR });
+          return;
         }
       }
 
@@ -1113,12 +1123,21 @@ c<!DOCTYPE html>
         try {
           const res = await fetch(API_URL, {
             method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: JSON.stringify(payload),
           });
-          const out = await res.json();
-          if (out && out.id) protocolo = out.id;
+          const text = await res.text();
+          let out;
+          try { out = JSON.parse(text); } catch (_) { out = null; }
+          if (out && out.ok) {
+            if (out.id) protocolo = out.id;
+            showToast('Pré-cadastro salvo na planilha Google!', 'success');
+          } else {
+            showToast('Erro ao salvar na planilha: ' + ((out && out.error) || text.slice(0, 100)), 'error');
+          }
         } catch (err) {
           console.warn('Falha ao enviar ao Apps Script:', err);
+          showToast('Erro de conexão ao enviar pré-cadastro para a planilha.', 'error');
         }
       }
 
@@ -1133,7 +1152,6 @@ c<!DOCTYPE html>
       document.getElementById('lead-success-box').classList.remove('hidden');
       document.getElementById('lead-form').reset();
       document.getElementById('lead-lider').value = activeContext.nome;
-      showToast('Pré-cadastro registrado com sucesso!', 'success');
     }
 
     async function handleAffiliateRequest(event) {
@@ -1172,23 +1190,34 @@ c<!DOCTYPE html>
         try {
           const res = await fetch(API_URL, {
             method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: JSON.stringify({ action: 'requestLink', ...record }),
           });
-          const out = await res.json();
+          const text = await res.text();
+          let out;
+          try { out = JSON.parse(text); } catch (_) { out = null; }
           if (out && out.ok === false) {
-            showToast(out.error || 'Não foi possível registrar o slug.', 'error');
+            showToast(out.error || 'Não foi possível registrar o slug na planilha.', 'error');
             return;
+          }
+          if (out && out.ok) {
+            showToast('Solicitação enviada e salva na planilha Google!', 'success');
+          } else {
+            showToast('Resposta inesperada da planilha: ' + text.slice(0, 100), 'error');
           }
         } catch (err) {
           console.warn('Falha ao enviar solicitação ao Apps Script:', err);
+          showToast('Erro de conexão ao enviar solicitação para a planilha.', 'error');
+          return;
         }
+      } else {
+        showToast('Solicitação enviada localmente!', 'info');
       }
 
       const baseUrl = window.location.href.split('?')[0].split('#')[0];
       document.getElementById('req-preview-url').textContent = `${baseUrl}?ref=${encodeURIComponent(slug)}`;
       document.getElementById('req-success-box').classList.remove('hidden');
       document.getElementById('affiliate-req-form').reset();
-      showToast('Solicitação enviada para análise do ADM!', 'success');
     }
 
     window.addEventListener('DOMContentLoaded', () => {
