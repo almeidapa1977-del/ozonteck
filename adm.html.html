@@ -11,16 +11,16 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <script>
-    const API_URL = 'https://script.google.com/macros/s/AKfycbx7WN4c41WWC0NLHRF6mtIEOvdM7EOypd2Z8a8DErLOonRljzfpbmk4_4r_fjBr1gQA/exec';
-    const LINKS_KEY = 'diamond_team_links_demo';
-    const LEADS_KEY = 'diamond_team_cadastros';
-    const LEADS_DEMO_KEY = 'diamond_team_leads_demo';
-    const THEME_KEY = 'oz_theme_demo';
-    const ADM_PASS = 'diamond2026';
-
-    let remoteAffiliates = [];
-    let remoteLeads = [];
-    let currentAdmPass = '';
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            oz: {
+              dark: '#023e8a',
+              primary: '#0077b6',
+              cyan: '#00b4d8',
               teal: '#00f5d4',
               lightbg: '#f6fbff',
               darkbg: '#041221',
@@ -121,10 +121,16 @@
               Gerencie pagamentos, liberações de links <code class="font-mono">?ref=...</code> e pré-cadastros recebidos.
             </p>
           </div>
-          <button type="button" onclick="handleAdmLogout()"
-            class="self-start sm:self-auto px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-            Sair do Painel
-          </button>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="refreshData()"
+              class="px-4 py-2 rounded-xl bg-sky-50 dark:bg-slate-800 border border-sky-200 dark:border-sky-700 text-xs font-bold text-oz-primary dark:text-oz-teal hover:bg-sky-100 transition-colors">
+              ↻ Atualizar Planilha
+            </button>
+            <button type="button" onclick="handleAdmLogout()"
+              class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+              Sair do Painel
+            </button>
+          </div>
         </div>
 
         <!-- Cards de Resumo -->
@@ -184,7 +190,7 @@
         <div class="rounded-3xl bg-white dark:bg-oz-darkcard border border-sky-200/80 dark:border-sky-800 overflow-hidden shadow-sm">
           <div class="p-6 border-b border-sky-100 dark:border-sky-900 flex flex-wrap items-center justify-between gap-2">
             <h2 class="text-lg font-bold text-slate-900 dark:text-white">Links de Afiliados</h2>
-            <span class="text-xs text-slate-500 dark:text-slate-400">Chave: <code class="font-mono">diamond_team_links_demo</code></span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Conectado à Planilha Google</span>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
@@ -207,7 +213,7 @@
         <div class="rounded-3xl bg-white dark:bg-oz-darkcard border border-sky-200/80 dark:border-sky-800 overflow-hidden shadow-sm">
           <div class="p-6 border-b border-sky-100 dark:border-sky-900 flex flex-wrap items-center justify-between gap-2">
             <h2 class="text-lg font-bold text-slate-900 dark:text-white">Pré-Cadastros Recebidos</h2>
-            <span class="text-xs text-slate-500 dark:text-slate-400">Compatível com <code class="font-mono">diamond_team_cadastros</code></span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Aba PreCadastros</span>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
@@ -231,11 +237,16 @@
   </main>
 
   <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycbx7WN4c41WWC0NLHRF6mtIEOvdM7EOypd2Z8a8DErLOonRljzfpbmk4_4r_fjBr1gQA/exec';
     const LINKS_KEY = 'diamond_team_links_demo';
     const LEADS_KEY = 'diamond_team_cadastros';
     const LEADS_DEMO_KEY = 'diamond_team_leads_demo';
     const THEME_KEY = 'oz_theme_demo';
     const ADM_PASS = 'diamond2026';
+
+    let remoteAffiliates = [];
+    let remoteLeads = [];
+    let currentAdmPass = '';
 
     const DEFAULT_AFFILIATE = {
       slug: 'felipe',
@@ -245,6 +256,11 @@
       pagamento_status: 'Pago',
       status: 'Liberado',
     };
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+    }
 
     function getLinks() {
       try {
@@ -301,21 +317,41 @@
       const textarea = document.createElement('textarea');
       textarea.value = text;
       textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Link copiado para a área de transferência!', 'success');
+      } catch (err) {
+        showToast('Não foi possível copiar o link.', 'error');
+      }
+      document.body.removeChild(textarea);
+    }
+
     async function handleAdmLogin(e) {
       e.preventDefault();
-      const pass = document.getElementById('adm-password-input').value;
+      const pass = document.getElementById('adm-password-input').value.trim();
       const err = document.getElementById('adm-login-error');
       if (pass === ADM_PASS) {
         currentAdmPass = pass;
         err.classList.add('hidden');
         document.getElementById('adm-login-screen').classList.add('hidden');
         document.getElementById('adm-dashboard').classList.remove('hidden');
-        await syncFromSheet();
         renderAdmDashboard();
         showToast('Bem-vindo ao Painel ADM!', 'success');
+        await syncFromSheet();
+        renderAdmDashboard();
       } else {
         err.classList.remove('hidden');
       }
+    }
+
+    async function refreshData() {
+      showToast('Sincronizando com a planilha...', 'info');
+      await syncFromSheet();
+      renderAdmDashboard();
+      showToast('Dados atualizados!', 'success');
     }
 
     async function syncFromSheet() {
@@ -379,6 +415,41 @@
             <td class="px-5 py-3.5">
               <span class="px-2.5 py-1 rounded-full text-[10px] font-bold ${statusBadge}">${l.status}</span>
             </td>
+            <td class="px-5 py-3.5 text-right whitespace-nowrap space-x-1.5">
+              <button onclick="admAction('${l.slug}', 'pago_liberar')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-[11px] transition-colors">
+                Confirmar Pago + Liberar
+              </button>
+              <button onclick="admAction('${l.slug}', 'liberar')" class="px-2.5 py-1.5 rounded-lg bg-oz-primary hover:bg-oz-dark text-white font-semibold text-[11px] transition-colors">
+                Liberar
+              </button>
+              <button onclick="admAction('${l.slug}', 'bloquear')" class="px-2.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-semibold text-[11px] transition-colors">
+                Bloquear
+              </button>
+              <button onclick="copyText('${fullUrl}')" class="px-2.5 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-800 dark:text-white font-semibold text-[11px] transition-colors">
+                Copiar Link
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      const leadsTbody = document.getElementById('adm-leads-tbody');
+      if (leads.length === 0) {
+        leadsTbody.innerHTML = `<tr><td colspan="6" class="px-5 py-8 text-center text-slate-500 dark:text-slate-400">Nenhum pré-cadastro recebido ainda.</td></tr>`;
+      } else {
+        leadsTbody.innerHTML = leads.map(item => `
+          <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
+            <td class="px-5 py-3.5 font-mono font-bold text-oz-primary dark:text-oz-teal">${item.id || item.protocolo || '-'}</td>
+            <td class="px-5 py-3.5 font-semibold text-slate-900 dark:text-white">${item.nome || '-'}</td>
+            <td class="px-5 py-3.5 text-slate-600 dark:text-slate-300">${item.whatsapp || '-'}</td>
+            <td class="px-5 py-3.5 text-slate-600 dark:text-slate-300">${item.cidadeUf || item.cidade || '-'}</td>
+            <td class="px-5 py-3.5 text-slate-700 dark:text-slate-200">${item.lider_nome || item.lider || '-'}</td>
+            <td class="px-5 py-3.5 font-mono text-[11px] text-slate-500 dark:text-slate-400 max-w-[150px] truncate" title="${item.sponsor_id || item.sponsor || ''}">${item.sponsor_id || item.sponsor || '-'}</td>
+          </tr>
+        `).join('');
+      }
+    }
+
     async function admAction(slug, action) {
       const payload = { action: 'updateStatus', pass: currentAdmPass || ADM_PASS, slug };
       const links = getLinks();
