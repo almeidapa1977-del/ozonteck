@@ -237,7 +237,7 @@
   </main>
 
   <script>
-    const API_URL = 'https://script.google.com/macros/s/AKfycbx7WN4c41WWC0NLHRF6mtIEOvdM7EOypd2Z8a8DErLOonRljzfpbmk4_4r_fjBr1gQA/exec';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbwPMaplqkmwQe3hHfG4q4KVDQNO-T4V7_98FF1wy1Ka_J1TwF2JNpqV5Nx67AzQ8Mwg9Q/exec';
     const LINKS_KEY = 'diamond_team_links_demo';
     const LEADS_KEY = 'diamond_team_cadastros';
     const LEADS_DEMO_KEY = 'diamond_team_leads_demo';
@@ -357,14 +357,28 @@
     async function syncFromSheet() {
       if (!API_URL || API_URL.includes('COLE_AQUI')) return;
       try {
-        const res = await fetch(`${API_URL}?action=getAll&pass=${encodeURIComponent(currentAdmPass || ADM_PASS)}`);
-        const data = await res.json();
+        const res = await fetch(`${API_URL}?action=getAll&pass=${encodeURIComponent(currentAdmPass || ADM_PASS)}&_=${Date.now()}`, {
+          cache: 'no-store'
+        });
+        const text = await res.text();
+        let data;
+        try {
+          data = JSON.parse(text);
+        } catch (parseErr) {
+          showToast('Resposta inválida da API. Confira se está implantado como "Qualquer pessoa".', 'error');
+          console.error('Resposta bruta da API:', text);
+          return;
+        }
         if (data && data.ok) {
-          if (Array.isArray(data.affiliates)) remoteAffiliates = data.affiliates;
-          if (Array.isArray(data.leads)) remoteLeads = data.leads;
+          remoteAffiliates = Array.isArray(data.affiliates) ? data.affiliates : [];
+          remoteLeads = Array.isArray(data.leads) ? data.leads : [];
+          showToast(`Sincronizado! ${remoteAffiliates.length} afiliado(s) e ${remoteLeads.length} pré-cadastro(s).`, 'success');
+        } else {
+          showToast('Erro da planilha: ' + ((data && data.error) || 'Falha ao sincronizar.'), 'error');
         }
       } catch (err) {
         console.warn('Falha ao sincronizar com a planilha:', err);
+        showToast('Erro de conexão com o Apps Script. Verifique a URL /exec e a permissão "Qualquer pessoa".', 'error');
       }
     }
 
