@@ -476,26 +476,80 @@
           links[idx].pagamento_status = 'Pago';
           links[idx].status = 'Liberado';
         }
-        showToast(`${slug}: Pagamento confirmado e link liberado!`, 'success');
       } else if (action === 'liberar') {
         payload.status = 'Liberado';
         if (idx !== -1) links[idx].status = 'Liberado';
-        showToast(`${slug}: Link liberado!`, 'success');
       } else if (action === 'bloquear') {
         payload.status = 'Bloqueado';
         if (idx !== -1) links[idx].status = 'Bloqueado';
-        showToast(`${slug}: Link bloqueado.`, 'info');
       }
 
       saveLinks(links);
       if (API_URL && !API_URL.includes('COLE_AQUI')) {
         try {
-          await fetch(API_URL, { method: 'POST', body: JSON.stringify(payload) });
-          await syncFromSheet();
+          const res = await fetch(API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+          const text = await res.text();
+          let out;
+          try { out = JSON.parse(text); } catch (_) { out = null; }
+          if (out && out.ok) {
+            showToast(`${slug}: Atualizado na planilha!`, 'success');
+            await syncFromSheet();
+          } else {
+            showToast(`Erro ao atualizar planilha: ${(out && out.error) || text.slice(0, 120)}`, 'error');
+          }
         } catch (err) {
           console.warn('Erro ao atualizar planilha:', err);
+          showToast('Falha de conexão ao gravar na planilha (POST).', 'error');
         }
       }
+      renderAdmDashboard();
+    }
+
+    async function handleAdmAddAffiliate(e) {
+      e.preventDefault();
+      const slug = document.getElementById('adm-new-slug').value.trim().toLowerCase().replace(/[^a-z0-9-_]/g, '');
+      const nome = document.getElementById('adm-new-nome').value.trim();
+      const whatsapp = document.getElementById('adm-new-wa').value.trim();
+      const sponsor = extractSponsorId(document.getElementById('adm-new-sponsor').value.trim());
+      const pagamento_status = document.getElementById('adm-new-pag').value;
+      const status = pagamento_status === 'Pago' ? 'Liberado' : 'Pendente';
+      const newRecord = { slug, nome, whatsapp, sponsor, pagamento_status, status };
+
+      const links = getLinks();
+      if (links.some(l => l.slug === slug)) {
+        showToast(`Já existe um afiliado com o slug "${slug}".`, 'error');
+        return;
+      }
+      links.push(newRecord);
+      saveLinks(links);
+
+      if (API_URL && !API_URL.includes('COLE_AQUI')) {
+        try {
+          const res = await fetch(API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'requestLink', ...newRecord })
+          });
+          const text = await res.text();
+          let out;
+          try { out = JSON.parse(text); } catch (_) { out = null; }
+          if (out && out.ok) {
+            showToast(`Afiliado "${nome}" gravado na planilha!`, 'success');
+            await syncFromSheet();
+          } else {
+            showToast(`Erro ao gravar na planilha: ${(out && out.error) || text.slice(0, 120)}`, 'error');
+          }
+        } catch (err) {
+          console.warn('Erro ao salvar afiliado na planilha:', err);
+          showToast('Falha de conexão ao salvar afiliado na planilha (POST).', 'error');
+        }
+      }
+
+      e.target.reset();
       renderAdmDashboard();
     }
 
