@@ -117,11 +117,11 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h1 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">Painel ADM — Diamond Team</h1>
-            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-              Gerencie pagamentos, liberações de links <code class="font-mono">?ref=...</code> e pré-cadastros recebidos.
-            </p>
-          </div>
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="openPasswordModal()"
+              class="px-4 py-2 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-xs font-bold text-amber-700 dark:text-amber-300 hover:bg-amber-100 transition-colors">
+              🔑 Alterar Senha
+            </button>
             <button type="button" onclick="refreshData()"
               class="px-4 py-2 rounded-xl bg-sky-50 dark:bg-slate-800 border border-sky-200 dark:border-sky-700 text-xs font-bold text-oz-primary dark:text-oz-teal hover:bg-sky-100 transition-colors">
               ↻ Atualizar Planilha
@@ -236,6 +236,51 @@
     </div>
   </main>
 
+  <!-- Modal Alterar Senha -->
+  <div id="password-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this)closePasswordModal()">
+    <div class="w-full max-w-md rounded-3xl bg-white dark:bg-oz-darkcard border border-sky-200 dark:border-sky-800 p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-black text-slate-900 dark:text-white">Alterar Senha do ADM</h3>
+        <button type="button" onclick="closePasswordModal()" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold">✕</button>
+      </div>
+      <p class="text-xs text-slate-500 dark:text-slate-400">
+        A nova senha será salva diretamente na aba <strong>Config</strong> da sua planilha Google e valerá imediatamente para o login.
+      </p>
+      <form onsubmit="handleChangePassword(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Senha atual *</label>
+          <input type="password" id="adm-curr-pass" required class="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 dark:border-sky-800 bg-oz-lightbg dark:bg-oz-darkbg text-sm focus:outline-none focus:ring-2 focus:ring-oz-cyan" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Nova senha (mín. 4 caracteres) *</label>
+          <input type="password" id="adm-new-pass" required minlength="4" class="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 dark:border-sky-800 bg-oz-lightbg dark:bg-oz-darkbg text-sm focus:outline-none focus:ring-2 focus:ring-oz-cyan" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Confirmar nova senha *</label>
+          <input type="password" id="adm-confirm-pass" required minlength="4" class="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 dark:border-sky-800 bg-oz-lightbg dark:bg-oz-darkbg text-sm focus:outline-none focus:ring-2 focus:ring-oz-cyan" />
+        </div>
+        <div class="flex gap-2 pt-2">
+          <button type="submit" class="flex-1 py-2.5 rounded-xl oz-gradient text-white font-bold text-xs shadow-md">Salvar na Planilha</button>
+          <button type="button" onclick="closePasswordModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Confirmar Exclusão -->
+  <div id="delete-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this)closeDeleteModal()">
+    <div class="w-full max-w-sm rounded-3xl bg-white dark:bg-oz-darkcard border border-rose-200 dark:border-rose-900 p-6 shadow-2xl space-y-4">
+      <h3 class="text-lg font-black text-slate-900 dark:text-white">Excluir Afiliado</h3>
+      <p class="text-xs text-slate-600 dark:text-slate-300">
+        Tem certeza que deseja excluir o link <strong id="delete-slug-label" class="font-mono text-rose-600 dark:text-rose-400"></strong>? Ele será removido também da planilha Google.
+      </p>
+      <div class="flex gap-2 pt-1">
+        <button type="button" onclick="confirmDeleteAffiliate()" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs">Sim, Excluir</button>
+        <button type="button" onclick="closeDeleteModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbwPMaplqkmwQe3hHfG4q4KVDQNO-T4V7_98FF1wy1Ka_J1TwF2JNpqV5Nx67AzQ8Mwg9Q/exec';
     const LINKS_KEY = 'diamond_team_links_demo';
@@ -247,6 +292,7 @@
     let remoteAffiliates = [];
     let remoteLeads = [];
     let currentAdmPass = '';
+    let pendingDeleteSlug = '';
 
     const DEFAULT_AFFILIATE = {
       slug: 'felipe',
@@ -333,17 +379,46 @@
       e.preventDefault();
       const pass = document.getElementById('adm-password-input').value.trim();
       const err = document.getElementById('adm-login-error');
-      if (pass === ADM_PASS) {
-        currentAdmPass = pass;
-        err.classList.add('hidden');
-        document.getElementById('adm-login-screen').classList.add('hidden');
-        document.getElementById('adm-dashboard').classList.remove('hidden');
-        renderAdmDashboard();
-        showToast('Bem-vindo ao Painel ADM!', 'success');
-        await syncFromSheet();
-        renderAdmDashboard();
-      } else {
-        err.classList.remove('hidden');
+      err.classList.add('hidden');
+
+      if (!API_URL || API_URL.includes('COLE_AQUI')) {
+        if (pass === ADM_PASS) {
+          currentAdmPass = pass;
+          document.getElementById('adm-login-screen').classList.add('hidden');
+          document.getElementById('adm-dashboard').classList.remove('hidden');
+          renderAdmDashboard();
+        } else {
+          err.classList.remove('hidden');
+        }
+        return;
+      }
+
+      try {
+        const res = await fetch(`${API_URL}?action=getAll&pass=${encodeURIComponent(pass)}&_=${Date.now()}`, {
+          cache: 'no-store'
+        });
+        const text = await res.text();
+        let data;
+        try {
+          data = JSON.parse(text);
+        } catch (parseErr) {
+          showToast('Resposta inválida da API. Confira a implantação "Qualquer pessoa".', 'error');
+          return;
+        }
+        if (data && data.ok) {
+          currentAdmPass = pass;
+          remoteAffiliates = Array.isArray(data.affiliates) ? data.affiliates : [];
+          remoteLeads = Array.isArray(data.leads) ? data.leads : [];
+          document.getElementById('adm-login-screen').classList.add('hidden');
+          document.getElementById('adm-dashboard').classList.remove('hidden');
+          renderAdmDashboard();
+          showToast('Login realizado e sincronizado com a planilha!', 'success');
+        } else {
+          err.textContent = (data && data.error) || 'Senha incorreta. Tente novamente.';
+          err.classList.remove('hidden');
+        }
+      } catch (fetchErr) {
+        showToast('Erro de conexão com a planilha ao validar senha.', 'error');
       }
     }
 
@@ -442,6 +517,9 @@
               <button onclick="copyText('${fullUrl}')" class="px-2.5 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-800 dark:text-white font-semibold text-[11px] transition-colors">
                 Copiar Link
               </button>
+              <button onclick="openDeleteModal('${l.slug}')" class="px-2.5 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 dark:bg-rose-950/60 dark:hover:bg-rose-900/70 text-rose-700 dark:text-rose-300 font-semibold text-[11px] transition-colors">
+                Excluir
+              </button>
             </td>
           </tr>
         `;
@@ -465,48 +543,156 @@
     }
 
     async function admAction(slug, action) {
-      const payload = { action: 'updateStatus', pass: currentAdmPass || ADM_PASS, slug };
-      const links = getLinks();
-      const idx = links.findIndex(l => l.slug === slug);
-
+      let pagamento_status = '';
+      let status = '';
       if (action === 'pago_liberar') {
-        payload.pagamento_status = 'Pago';
-        payload.status = 'Liberado';
-        if (idx !== -1) {
-          links[idx].pagamento_status = 'Pago';
-          links[idx].status = 'Liberado';
-        }
+        pagamento_status = 'Pago';
+        status = 'Liberado';
       } else if (action === 'liberar') {
-        payload.status = 'Liberado';
-        if (idx !== -1) links[idx].status = 'Liberado';
+        status = 'Liberado';
       } else if (action === 'bloquear') {
-        payload.status = 'Bloqueado';
-        if (idx !== -1) links[idx].status = 'Bloqueado';
+        status = 'Bloqueado';
       }
 
-      saveLinks(links);
+      const links = getLinks();
+      const idx = links.findIndex(l => String(l.slug || '').toLowerCase() === String(slug).toLowerCase());
+      if (idx !== -1) {
+        if (pagamento_status) links[idx].pagamento_status = pagamento_status;
+        if (status) links[idx].status = status;
+        saveLinks(links);
+      }
+
       if (API_URL && !API_URL.includes('COLE_AQUI')) {
         try {
           const res = await fetch(API_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify(payload)
+            body: JSON.stringify({
+              action: 'updateStatus',
+              pass: currentAdmPass || ADM_PASS,
+              slug,
+              pagamento_status,
+              status
+            })
           });
           const text = await res.text();
           let out;
           try { out = JSON.parse(text); } catch (_) { out = null; }
           if (out && out.ok) {
-            showToast(`${slug}: Atualizado na planilha!`, 'success');
+            showToast(`Status de "${slug}" atualizado na planilha!`, 'success');
             await syncFromSheet();
           } else {
-            showToast(`Erro ao atualizar planilha: ${(out && out.error) || text.slice(0, 120)}`, 'error');
+            showToast(`Erro ao atualizar na planilha: ${(out && out.error) || text.slice(0, 120)}`, 'error');
           }
         } catch (err) {
-          console.warn('Erro ao atualizar planilha:', err);
-          showToast('Falha de conexão ao gravar na planilha (POST).', 'error');
+          showToast('Falha de conexão ao atualizar status na planilha.', 'error');
         }
+      } else {
+        showToast(`Status de "${slug}" atualizado localmente.`, 'info');
+      }
+
+      renderAdmDashboard();
+    }
+
+    function openDeleteModal(slug) {
+      pendingDeleteSlug = slug;
+      document.getElementById('delete-slug-label').textContent = `?ref=${slug}`;
+      document.getElementById('delete-modal').classList.remove('hidden');
+    }
+
+    function closeDeleteModal() {
+      pendingDeleteSlug = '';
+      document.getElementById('delete-modal').classList.add('hidden');
+    }
+
+    async function confirmDeleteAffiliate() {
+      const slug = pendingDeleteSlug;
+      if (!slug) return;
+      closeDeleteModal();
+
+      const links = getLinks().filter(l => String(l.slug || '').toLowerCase() !== String(slug).toLowerCase());
+      saveLinks(links);
+      remoteAffiliates = remoteAffiliates.filter(l => String(l.slug || '').toLowerCase() !== String(slug).toLowerCase());
+
+      if (API_URL && !API_URL.includes('COLE_AQUI')) {
+        try {
+          const res = await fetch(API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'deleteAffiliate',
+              pass: currentAdmPass || ADM_PASS,
+              slug
+            })
+          });
+          const text = await res.text();
+          let out;
+          try { out = JSON.parse(text); } catch (_) { out = null; }
+          if (out && out.ok) {
+            showToast(`Afiliado "${slug}" excluído da planilha!`, 'success');
+            await syncFromSheet();
+          } else {
+            showToast(`Erro ao excluir na planilha: ${(out && out.error) || text.slice(0, 120)}`, 'error');
+          }
+        } catch (err) {
+          showToast('Falha de conexão ao excluir na planilha.', 'error');
+        }
+      } else {
+        showToast(`Afiliado "${slug}" excluído localmente.`, 'info');
       }
       renderAdmDashboard();
+    }
+
+    function openPasswordModal() {
+      document.getElementById('adm-curr-pass').value = '';
+      document.getElementById('adm-new-pass').value = '';
+      document.getElementById('adm-confirm-pass').value = '';
+      document.getElementById('password-modal').classList.remove('hidden');
+    }
+
+    function closePasswordModal() {
+      document.getElementById('password-modal').classList.add('hidden');
+    }
+
+    async function handleChangePassword(e) {
+      e.preventDefault();
+      const currPass = document.getElementById('adm-curr-pass').value.trim();
+      const newPass = document.getElementById('adm-new-pass').value.trim();
+      const confirmPass = document.getElementById('adm-confirm-pass').value.trim();
+
+      if (newPass !== confirmPass) {
+        showToast('A nova senha e a confirmação não conferem.', 'error');
+        return;
+      }
+
+      if (!API_URL || API_URL.includes('COLE_AQUI')) {
+        showToast('Configure a URL da API da planilha para alterar a senha.', 'error');
+        return;
+      }
+
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'changePass',
+            pass: currPass,
+            newPass
+          })
+        });
+        const text = await res.text();
+        let out;
+        try { out = JSON.parse(text); } catch (_) { out = null; }
+        if (out && out.ok) {
+          currentAdmPass = newPass;
+          closePasswordModal();
+          showToast('Senha alterada e sincronizada na planilha!', 'success');
+        } else {
+          showToast((out && out.error) || 'Não foi possível alterar a senha.', 'error');
+        }
+      } catch (err) {
+        showToast('Falha de conexão ao alterar a senha na planilha.', 'error');
+      }
     }
 
     async function handleAdmAddAffiliate(e) {
@@ -551,38 +737,6 @@
 
       e.target.reset();
       renderAdmDashboard();
-    }
-
-    async function handleAdmAddAffiliate(e) {
-      e.preventDefault();
-      const slug = document.getElementById('adm-new-slug').value.trim().toLowerCase().replace(/[^a-z0-9-_]/g, '');
-      const nome = document.getElementById('adm-new-nome').value.trim();
-      const whatsapp = document.getElementById('adm-new-wa').value.trim();
-      const sponsor = extractSponsorId(document.getElementById('adm-new-sponsor').value.trim());
-      const pagamento_status = document.getElementById('adm-new-pag').value;
-      const status = pagamento_status === 'Pago' ? 'Liberado' : 'Pendente';
-      const newRecord = { slug, nome, whatsapp, sponsor, pagamento_status, status };
-
-      const links = getLinks();
-      if (links.some(l => l.slug === slug)) {
-        showToast(`Já existe um afiliado com o slug "${slug}".`, 'error');
-        return;
-      }
-      links.push(newRecord);
-      saveLinks(links);
-
-      if (API_URL && !API_URL.includes('COLE_AQUI')) {
-        try {
-          await fetch(API_URL, { method: 'POST', body: JSON.stringify({ action: 'requestLink', ...newRecord }) });
-          await syncFromSheet();
-        } catch (err) {
-          console.warn('Erro ao salvar afiliado na planilha:', err);
-        }
-      }
-
-      e.target.reset();
-      renderAdmDashboard();
-      showToast(`Afiliado "${nome}" adicionado com sucesso!`, 'success');
     }
 
     window.addEventListener('DOMContentLoaded', () => {
