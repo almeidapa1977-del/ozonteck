@@ -856,32 +856,29 @@
       return `img/imagem_${String(num).padStart(2, '0')}.jpg`;
     }
 
-    function buildBottleSvgFallback(perfume) {
-      const [c1, c2] = perfume.tone || ['#023e8a', '#00b4d8'];
-      const gradId = `bottle-grad-${perfume.num}`;
-      const boxGradId = `box-grad-${perfume.num}`;
-      const shortName = perfume.nome.length > 12 ? perfume.nome.slice(0, 11) + '…' : perfume.nome;
-      return `
-        <svg class="w-40 h-32 drop-shadow-md" viewBox="0 0 156 116" fill="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="${boxGradId}" x1="16" y1="12" x2="74" y2="108" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="${c1}"/>
-              <stop offset="100%" stop-color="${c2}"/>
-            </linearGradient>
-            <linearGradient id="${gradId}" x1="88" y1="24" x2="132" y2="104" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="${c2}"/>
-              <stop offset="100%" stop-color="${c1}"/>
-            </linearGradient>
-          </defs>
-          <rect x="18" y="10" width="54" height="96" rx="5" fill="url(#${boxGradId})" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1"/>
-          <rect x="18" y="10" width="12" height="96" rx="3" fill="#000000" fill-opacity="0.16"/>
-          <text x="51" y="61" text-anchor="middle" fill="#ffffff" font-size="7.2" font-weight="900" font-family="Inter, sans-serif">${shortName}</text>
-          <rect x="102" y="8" width="16" height="11" rx="2.5" fill="#eab308"/>
-          <rect x="105" y="19" width="10" height="7" rx="1.5" fill="#e2e8f0"/>
-          <rect x="88" y="26" width="44" height="80" rx="11" fill="url(#${gradId})" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1"/>
-          <text x="110" y="68" text-anchor="middle" fill="#ffffff" font-size="6.4" font-weight="900" font-family="Inter, sans-serif">${shortName}</text>
-        </svg>
-      `;
+    // Tenta automaticamente outras extensões (.png, .jpeg, .webp, .JPG, .PNG) antes de exibir o SVG reserva
+    function handlePerfumeImgError(imgEl, isModal = false) {
+      const exts = ['.jpg', '.png', '.jpeg', '.webp', '.JPG', '.PNG', '.JPEG', '.WEBP'];
+      const currentSrc = imgEl.getAttribute('data-base-src') || imgEl.getAttribute('src') || '';
+      const basePath = currentSrc.replace(/\.[^/.]+$/, '');
+      if (!imgEl.getAttribute('data-base-src')) {
+        imgEl.setAttribute('data-base-src', basePath);
+      }
+      const nextIdx = parseInt(imgEl.getAttribute('data-ext-idx') || '1', 10);
+      if (nextIdx < exts.length) {
+        imgEl.setAttribute('data-ext-idx', String(nextIdx + 1));
+        imgEl.src = basePath + exts[nextIdx];
+        return;
+      }
+      if (isModal) {
+        const c1 = imgEl.getAttribute('data-c1') || '#023e8a';
+        const c2 = imgEl.getAttribute('data-c2') || '#00b4d8';
+        imgEl.parentElement.style.background = `linear-gradient(135deg, ${c1} 0%, ${c2} 100%)`;
+        imgEl.parentElement.innerHTML = `<span class="text-white font-black text-lg tracking-tight">O₃</span>`;
+      } else {
+        imgEl.classList.add('hidden');
+        if (imgEl.nextElementSibling) imgEl.nextElementSibling.classList.remove('hidden');
+      }
     }
 
     function buildBottleSvg(perfume) {
@@ -898,7 +895,7 @@
             alt="${perfume.nome} — ${perfume.inspiracao}"
             loading="lazy"
             class="w-full h-full object-contain p-1.5 transition-transform duration-300 group-hover:scale-105"
-            onerror="this.classList.add('hidden'); if(this.nextElementSibling) this.nextElementSibling.classList.remove('hidden');"
+            onerror="handlePerfumeImgError(this, false);"
           />
           <div class="hidden w-full h-full flex items-center justify-center">
             ${buildBottleSvgFallback(perfume)}
@@ -987,8 +984,10 @@
         <img
           src="${imgPath}"
           alt="${perfume.nome}"
+          data-c1="${c1}"
+          data-c2="${c2}"
           class="w-full h-full object-contain p-1"
-          onerror="this.parentElement.style.background='linear-gradient(135deg, ${c1} 0%, ${c2} 100%)'; this.parentElement.innerHTML='<span class=\\'text-white font-black text-lg tracking-tight\\'>O₃</span>';"
+          onerror="handlePerfumeImgError(this, true);"
         />
       `;
 
