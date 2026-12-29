@@ -881,6 +881,27 @@
       }
     }
 
+    function buildBottleSvgFallback(perfume) {
+      const [c1, c2] = perfume.tone || ['#023e8a', '#00b4d8'];
+      const numLabel = String(perfume.num || '').padStart(2, '0');
+      return `
+        <svg class="w-24 h-32 drop-shadow-md" viewBox="0 0 100 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="38" y="10" width="24" height="16" rx="4" fill="${c1}" />
+          <rect x="43" y="26" width="14" height="10" fill="${c2}" />
+          <rect x="20" y="36" width="60" height="90" rx="16" fill="url(#grad-${perfume.num})" stroke="${c1}" stroke-width="2" stroke-opacity="0.25" />
+          <rect x="28" y="54" width="44" height="54" rx="8" fill="#ffffff" fill-opacity="0.88" />
+          <text x="50" y="78" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="${c1}">O₃</text>
+          <text x="50" y="96" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#475569">#${numLabel}</text>
+          <defs>
+            <linearGradient id="grad-${perfume.num}" x1="20" y1="36" x2="80" y2="126" gradientUnits="userSpaceOnUse">
+              <stop stop-color="${c1}" stop-opacity="0.85" />
+              <stop offset="1" stop-color="${c2}" stop-opacity="0.9" />
+            </linearGradient>
+          </defs>
+        </svg>
+      `;
+    }
+
     function buildBottleSvg(perfume) {
       const [c1, c2] = perfume.tone || ['#023e8a', '#00b4d8'];
       const imgPath = getPerfumeImagePath(perfume.num);
